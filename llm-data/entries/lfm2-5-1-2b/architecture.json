@@ -1,0 +1,2573 @@
+{
+  "$schema": "mindlyte-llm-arch-spec/3",
+  "definitions": {
+    "model.layers.0.feed_forward::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__w1",
+          "source": "$input",
+          "target": "w1"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__w3",
+          "source": "$input",
+          "target": "w3"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__w2",
+          "source": "op_mul",
+          "target": "w2"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_silu__op_mul",
+          "source": "op_silu",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "w1__op_silu",
+          "source": "w1",
+          "target": "op_silu"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "w2__$output",
+          "source": "w2",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "w3__op_mul",
+          "source": "w3",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.0.feed_forward::detail",
+      "nodes": [
+        {
+          "id": "w1",
+          "kind": "projection",
+          "label": "W1",
+          "module_refs": [
+            "model.layers.0.feed_forward.w1"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 0,
+          "parameter_count": 16777216,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 16777216,
+              "requires_grad": true,
+              "shape": [
+                8192,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 8192"
+          ]
+        },
+        {
+          "id": "w3",
+          "kind": "projection",
+          "label": "W3",
+          "module_refs": [
+            "model.layers.0.feed_forward.w3"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 1,
+          "parameter_count": 16777216,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 16777216,
+              "requires_grad": true,
+              "shape": [
+                8192,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 8192"
+          ]
+        },
+        {
+          "id": "op_silu",
+          "kind": "activation",
+          "label": "SiLU Activation",
+          "module_refs": [
+            "model.layers.0.feed_forward"
+          ],
+          "op_summary": {
+            "silu": 1
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:136 in forward · return self.w2(F.silu(self.w1(x)) * self.w3(x))"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 8192"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.0.feed_forward"
+          ],
+          "op_summary": {
+            "mul": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:136 in forward · return self.w2(F.silu(self.w1(x)) * self.w3(x))"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 8192"
+          ]
+        },
+        {
+          "id": "w2",
+          "kind": "projection",
+          "label": "W2",
+          "module_refs": [
+            "model.layers.0.feed_forward.w2"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 4,
+          "parameter_count": 16777216,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 16777216,
+              "requires_grad": true,
+              "shape": [
+                2048,
+                8192
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 5,
+      "source_module": "model.layers.0.feed_forward",
+      "unresolved_region_nodes": 0
+    },
+    "model.layers.0.ffn_norm::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_pow",
+          "source": "$input",
+          "target": "op_pow"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_rsqrt",
+          "source": "op_add",
+          "target": "op_rsqrt"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mean__op_add",
+          "source": "op_mean",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__$output",
+          "source": "op_mul",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_pow__op_mean",
+          "source": "op_pow",
+          "target": "op_mean"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rsqrt__op_mul",
+          "source": "op_rsqrt",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.0.ffn_norm::detail",
+      "nodes": [
+        {
+          "id": "op_pow",
+          "kind": "elementwise",
+          "label": "Power",
+          "module_refs": [
+            "model.layers.0.ffn_norm"
+          ],
+          "op_summary": {
+            "pow": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        },
+        {
+          "id": "op_mean",
+          "kind": "reduction",
+          "label": "Mean",
+          "module_refs": [
+            "model.layers.0.ffn_norm"
+          ],
+          "op_summary": {
+            "mean": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.0.ffn_norm"
+          ],
+          "op_summary": {
+            "add": 1
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_rsqrt",
+          "kind": "normalization",
+          "label": "Reciprocal Square Root",
+          "module_refs": [
+            "model.layers.0.ffn_norm"
+          ],
+          "op_summary": {
+            "rsqrt": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.0.ffn_norm"
+          ],
+          "op_summary": {
+            "mul": 2
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+            "modeling_lfm2.py:59 in forward · return self.weight * hidden_states.to(input_dtype)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 10,
+      "source_module": "model.layers.0.ffn_norm",
+      "unresolved_region_nodes": 4
+    },
+    "model.layers.0.operator_norm::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_pow",
+          "source": "$input",
+          "target": "op_pow"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_rsqrt",
+          "source": "op_add",
+          "target": "op_rsqrt"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mean__op_add",
+          "source": "op_mean",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__$output",
+          "source": "op_mul",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_pow__op_mean",
+          "source": "op_pow",
+          "target": "op_mean"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rsqrt__op_mul",
+          "source": "op_rsqrt",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.0.operator_norm::detail",
+      "nodes": [
+        {
+          "id": "op_pow",
+          "kind": "elementwise",
+          "label": "Power",
+          "module_refs": [
+            "model.layers.0.operator_norm"
+          ],
+          "op_summary": {
+            "pow": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        },
+        {
+          "id": "op_mean",
+          "kind": "reduction",
+          "label": "Mean",
+          "module_refs": [
+            "model.layers.0.operator_norm"
+          ],
+          "op_summary": {
+            "mean": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.0.operator_norm"
+          ],
+          "op_summary": {
+            "add": 1
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_rsqrt",
+          "kind": "normalization",
+          "label": "Reciprocal Square Root",
+          "module_refs": [
+            "model.layers.0.operator_norm"
+          ],
+          "op_summary": {
+            "rsqrt": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.0.operator_norm"
+          ],
+          "op_summary": {
+            "mul": 2
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+            "modeling_lfm2.py:59 in forward · return self.weight * hidden_states.to(input_dtype)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 10,
+      "source_module": "model.layers.0.operator_norm",
+      "unresolved_region_nodes": 4
+    },
+    "model.layers.2.feed_forward::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__w1",
+          "source": "$input",
+          "target": "w1"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__w3",
+          "source": "$input",
+          "target": "w3"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__w2",
+          "source": "op_mul",
+          "target": "w2"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_silu__op_mul",
+          "source": "op_silu",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "w1__op_silu",
+          "source": "w1",
+          "target": "op_silu"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "w2__$output",
+          "source": "w2",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "w3__op_mul",
+          "source": "w3",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.2.feed_forward::detail",
+      "nodes": [
+        {
+          "id": "w1",
+          "kind": "projection",
+          "label": "W1",
+          "module_refs": [
+            "model.layers.2.feed_forward.w1"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 0,
+          "parameter_count": 16777216,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 16777216,
+              "requires_grad": true,
+              "shape": [
+                8192,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 8192"
+          ]
+        },
+        {
+          "id": "w3",
+          "kind": "projection",
+          "label": "W3",
+          "module_refs": [
+            "model.layers.2.feed_forward.w3"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 1,
+          "parameter_count": 16777216,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 16777216,
+              "requires_grad": true,
+              "shape": [
+                8192,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 8192"
+          ]
+        },
+        {
+          "id": "op_silu",
+          "kind": "activation",
+          "label": "SiLU Activation",
+          "module_refs": [
+            "model.layers.2.feed_forward"
+          ],
+          "op_summary": {
+            "silu": 1
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:136 in forward · return self.w2(F.silu(self.w1(x)) * self.w3(x))"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 8192"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.2.feed_forward"
+          ],
+          "op_summary": {
+            "mul": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:136 in forward · return self.w2(F.silu(self.w1(x)) * self.w3(x))"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 8192"
+          ]
+        },
+        {
+          "id": "w2",
+          "kind": "projection",
+          "label": "W2",
+          "module_refs": [
+            "model.layers.2.feed_forward.w2"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 4,
+          "parameter_count": 16777216,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 16777216,
+              "requires_grad": true,
+              "shape": [
+                2048,
+                8192
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 5,
+      "source_module": "model.layers.2.feed_forward",
+      "unresolved_region_nodes": 0
+    },
+    "model.layers.2.ffn_norm::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_pow",
+          "source": "$input",
+          "target": "op_pow"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_rsqrt",
+          "source": "op_add",
+          "target": "op_rsqrt"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mean__op_add",
+          "source": "op_mean",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__$output",
+          "source": "op_mul",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_pow__op_mean",
+          "source": "op_pow",
+          "target": "op_mean"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rsqrt__op_mul",
+          "source": "op_rsqrt",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.2.ffn_norm::detail",
+      "nodes": [
+        {
+          "id": "op_pow",
+          "kind": "elementwise",
+          "label": "Power",
+          "module_refs": [
+            "model.layers.2.ffn_norm"
+          ],
+          "op_summary": {
+            "pow": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        },
+        {
+          "id": "op_mean",
+          "kind": "reduction",
+          "label": "Mean",
+          "module_refs": [
+            "model.layers.2.ffn_norm"
+          ],
+          "op_summary": {
+            "mean": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.2.ffn_norm"
+          ],
+          "op_summary": {
+            "add": 1
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_rsqrt",
+          "kind": "normalization",
+          "label": "Reciprocal Square Root",
+          "module_refs": [
+            "model.layers.2.ffn_norm"
+          ],
+          "op_summary": {
+            "rsqrt": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.2.ffn_norm"
+          ],
+          "op_summary": {
+            "mul": 2
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+            "modeling_lfm2.py:59 in forward · return self.weight * hidden_states.to(input_dtype)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 10,
+      "source_module": "model.layers.2.ffn_norm",
+      "unresolved_region_nodes": 4
+    },
+    "model.layers.2.operator_norm::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_pow",
+          "source": "$input",
+          "target": "op_pow"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_rsqrt",
+          "source": "op_add",
+          "target": "op_rsqrt"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mean__op_add",
+          "source": "op_mean",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__$output",
+          "source": "op_mul",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_pow__op_mean",
+          "source": "op_pow",
+          "target": "op_mean"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rsqrt__op_mul",
+          "source": "op_rsqrt",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.2.operator_norm::detail",
+      "nodes": [
+        {
+          "id": "op_pow",
+          "kind": "elementwise",
+          "label": "Power",
+          "module_refs": [
+            "model.layers.2.operator_norm"
+          ],
+          "op_summary": {
+            "pow": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        },
+        {
+          "id": "op_mean",
+          "kind": "reduction",
+          "label": "Mean",
+          "module_refs": [
+            "model.layers.2.operator_norm"
+          ],
+          "op_summary": {
+            "mean": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.2.operator_norm"
+          ],
+          "op_summary": {
+            "add": 1
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_rsqrt",
+          "kind": "normalization",
+          "label": "Reciprocal Square Root",
+          "module_refs": [
+            "model.layers.2.operator_norm"
+          ],
+          "op_summary": {
+            "rsqrt": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.2.operator_norm"
+          ],
+          "op_summary": {
+            "mul": 2
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+            "modeling_lfm2.py:59 in forward · return self.weight * hidden_states.to(input_dtype)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 10,
+      "source_module": "model.layers.2.operator_norm",
+      "unresolved_region_nodes": 4
+    },
+    "model.layers.2.self_attn.k_layernorm::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_pow",
+          "source": "$input",
+          "target": "op_pow"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_rsqrt",
+          "source": "op_add",
+          "target": "op_rsqrt"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mean__op_add",
+          "source": "op_mean",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__$output",
+          "source": "op_mul",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_pow__op_mean",
+          "source": "op_pow",
+          "target": "op_mean"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rsqrt__op_mul",
+          "source": "op_rsqrt",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.2.self_attn.k_layernorm::detail",
+      "nodes": [
+        {
+          "id": "op_pow",
+          "kind": "elementwise",
+          "label": "Power",
+          "module_refs": [
+            "model.layers.2.self_attn.k_layernorm"
+          ],
+          "op_summary": {
+            "pow": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 8 × 64"
+          ]
+        },
+        {
+          "id": "op_mean",
+          "kind": "reduction",
+          "label": "Mean",
+          "module_refs": [
+            "model.layers.2.self_attn.k_layernorm"
+          ],
+          "op_summary": {
+            "mean": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 8 × 1"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.2.self_attn.k_layernorm"
+          ],
+          "op_summary": {
+            "add": 1
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 8 × 1"
+          ]
+        },
+        {
+          "id": "op_rsqrt",
+          "kind": "normalization",
+          "label": "Reciprocal Square Root",
+          "module_refs": [
+            "model.layers.2.self_attn.k_layernorm"
+          ],
+          "op_summary": {
+            "rsqrt": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 8 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.2.self_attn.k_layernorm"
+          ],
+          "op_summary": {
+            "mul": 2
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+            "modeling_lfm2.py:59 in forward · return self.weight * hidden_states.to(input_dtype)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 8 × 64"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 10,
+      "source_module": "model.layers.2.self_attn.k_layernorm",
+      "unresolved_region_nodes": 4
+    },
+    "model.layers.2.self_attn.q_layernorm::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_pow",
+          "source": "$input",
+          "target": "op_pow"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_rsqrt",
+          "source": "op_add",
+          "target": "op_rsqrt"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mean__op_add",
+          "source": "op_mean",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__$output",
+          "source": "op_mul",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_pow__op_mean",
+          "source": "op_pow",
+          "target": "op_mean"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rsqrt__op_mul",
+          "source": "op_rsqrt",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.2.self_attn.q_layernorm::detail",
+      "nodes": [
+        {
+          "id": "op_pow",
+          "kind": "elementwise",
+          "label": "Power",
+          "module_refs": [
+            "model.layers.2.self_attn.q_layernorm"
+          ],
+          "op_summary": {
+            "pow": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 32 × 64"
+          ]
+        },
+        {
+          "id": "op_mean",
+          "kind": "reduction",
+          "label": "Mean",
+          "module_refs": [
+            "model.layers.2.self_attn.q_layernorm"
+          ],
+          "op_summary": {
+            "mean": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 32 × 1"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.2.self_attn.q_layernorm"
+          ],
+          "op_summary": {
+            "add": 1
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 32 × 1"
+          ]
+        },
+        {
+          "id": "op_rsqrt",
+          "kind": "normalization",
+          "label": "Reciprocal Square Root",
+          "module_refs": [
+            "model.layers.2.self_attn.q_layernorm"
+          ],
+          "op_summary": {
+            "rsqrt": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 32 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.2.self_attn.q_layernorm"
+          ],
+          "op_summary": {
+            "mul": 2
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+            "modeling_lfm2.py:59 in forward · return self.weight * hidden_states.to(input_dtype)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 32 × 64"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 10,
+      "source_module": "model.layers.2.self_attn.q_layernorm",
+      "unresolved_region_nodes": 4
+    },
+    "model.layers.2.self_attn::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__k_proj",
+          "source": "$input",
+          "target": "k_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_rotary_position_embedding",
+          "source": "$input",
+          "target": "op_rotary_position_embedding"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_scaled_dot_product_attention",
+          "source": "$input",
+          "target": "op_scaled_dot_product_attention"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__q_proj",
+          "source": "$input",
+          "target": "q_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__v_proj",
+          "source": "$input",
+          "target": "v_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "k_layernorm__op_rotary_position_embedding",
+          "source": "k_layernorm",
+          "target": "op_rotary_position_embedding"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "k_proj__k_layernorm",
+          "source": "k_proj",
+          "target": "k_layernorm"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rotary_position_embedding__op_scaled_dot_product_attention",
+          "source": "op_rotary_position_embedding",
+          "target": "op_scaled_dot_product_attention"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_scaled_dot_product_attention__out_proj",
+          "source": "op_scaled_dot_product_attention",
+          "target": "out_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "out_proj__$output",
+          "source": "out_proj",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "q_layernorm__op_rotary_position_embedding",
+          "source": "q_layernorm",
+          "target": "op_rotary_position_embedding"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "q_proj__q_layernorm",
+          "source": "q_proj",
+          "target": "q_layernorm"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "v_proj__op_scaled_dot_product_attention",
+          "source": "v_proj",
+          "target": "op_scaled_dot_product_attention"
+        }
+      ],
+      "id": "model.layers.2.self_attn::detail",
+      "nodes": [
+        {
+          "id": "k_proj",
+          "kind": "projection",
+          "label": "K Projection",
+          "module_refs": [
+            "model.layers.2.self_attn.k_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 0,
+          "parameter_count": 1048576,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 1048576,
+              "requires_grad": true,
+              "shape": [
+                512,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 512"
+          ]
+        },
+        {
+          "id": "q_proj",
+          "kind": "projection",
+          "label": "Q Projection",
+          "module_refs": [
+            "model.layers.2.self_attn.q_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 1,
+          "parameter_count": 4194304,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 4194304,
+              "requires_grad": true,
+              "shape": [
+                2048,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        },
+        {
+          "id": "v_proj",
+          "kind": "projection",
+          "label": "V Projection",
+          "module_refs": [
+            "model.layers.2.self_attn.v_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 2,
+          "parameter_count": 1048576,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 1048576,
+              "requires_grad": true,
+              "shape": [
+                512,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 512"
+          ]
+        },
+        {
+          "attributes": {
+            "formula": "Y = X · rsqrt(mean(X²) + ε) · γ",
+            "subtract_mean": false
+          },
+          "detail_graph_ref": "model.layers.2.self_attn.k_layernorm::detail",
+          "id": "k_layernorm",
+          "kind": "normalization",
+          "label": "K Layernorm",
+          "module_refs": [
+            "model.layers.2.self_attn.k_layernorm"
+          ],
+          "module_type": "Lfm2RMSNorm",
+          "op_summary": {
+            "_assert_tensor_metadata": 2,
+            "add": 1,
+            "mean": 1,
+            "mul": 2,
+            "pow": 1,
+            "rsqrt": 1,
+            "to": 2
+          },
+          "order": 3,
+          "parameter_count": 64,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 64,
+              "requires_grad": true,
+              "shape": [
+                64
+              ]
+            }
+          ],
+          "source_evidence": [
+            "modeling_lfm2.py:56 in forward · hidden_states = hidden_states.to(torch.float32)",
+            "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)",
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+            "modeling_lfm2.py:59 in forward · return self.weight * hidden_states.to(input_dtype)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 8 × 1",
+            "1 × 3 × 8 × 64"
+          ]
+        },
+        {
+          "attributes": {
+            "formula": "Y = X · rsqrt(mean(X²) + ε) · γ",
+            "subtract_mean": false
+          },
+          "detail_graph_ref": "model.layers.2.self_attn.q_layernorm::detail",
+          "id": "q_layernorm",
+          "kind": "normalization",
+          "label": "Q Layernorm",
+          "module_refs": [
+            "model.layers.2.self_attn.q_layernorm"
+          ],
+          "module_type": "Lfm2RMSNorm",
+          "op_summary": {
+            "_assert_tensor_metadata": 2,
+            "add": 1,
+            "mean": 1,
+            "mul": 2,
+            "pow": 1,
+            "rsqrt": 1,
+            "to": 2
+          },
+          "order": 4,
+          "parameter_count": 64,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 64,
+              "requires_grad": true,
+              "shape": [
+                64
+              ]
+            }
+          ],
+          "source_evidence": [
+            "modeling_lfm2.py:56 in forward · hidden_states = hidden_states.to(torch.float32)",
+            "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)",
+            "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+            "modeling_lfm2.py:59 in forward · return self.weight * hidden_states.to(input_dtype)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 32 × 1",
+            "1 × 3 × 32 × 64"
+          ]
+        },
+        {
+          "id": "op_rotary_position_embedding",
+          "kind": "rope",
+          "label": "Rotary Position Embedding",
+          "module_refs": [
+            "model.layers.2.self_attn"
+          ],
+          "op_summary": {
+            "add": 2,
+            "cat": 2,
+            "mul": 4,
+            "neg": 2,
+            "slice": 4,
+            "unsqueeze": 2
+          },
+          "order": 5,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:244 in forward · query_states, key_states = apply_rotary_pos_emb(query_states, key_states, cos, sin)"
+          ],
+          "tensor_shapes": [
+            "1 × 1 × 3 × 64",
+            "1 × 32 × 3 × 32",
+            "1 × 32 × 3 × 64",
+            "1 × 8 × 3 × 32",
+            "1 × 8 × 3 × 64"
+          ]
+        },
+        {
+          "id": "op_scaled_dot_product_attention",
+          "kind": "attention_core",
+          "label": "Scaled Dot-Product Attention",
+          "module_refs": [
+            "model.layers.2.self_attn"
+          ],
+          "op_summary": {
+            "scaled_dot_product_attention": 1
+          },
+          "order": 6,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_lfm2.py:253 in forward · attn_output, attn_weights = attention_interface("
+          ],
+          "tensor_shapes": [
+            "1 × 32 × 3 × 64"
+          ]
+        },
+        {
+          "id": "out_proj",
+          "kind": "projection",
+          "label": "Output Projection",
+          "module_refs": [
+            "model.layers.2.self_attn.out_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 7,
+          "parameter_count": 4194304,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 4194304,
+              "requires_grad": true,
+              "shape": [
+                2048,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 56,
+      "source_module": "model.layers.2.self_attn",
+      "unresolved_region_nodes": 15
+    }
+  },
+  "generated": {
+    "analyzer_version": "14",
+    "config_sha256": "15d6157fb6df3f8272e2fe90e18f57727ccf02a125c94469198b0f3281510185",
+    "environment": {
+      "torch": "2.12.0+cpu",
+      "transformers": "5.16.1"
+    }
+  },
+  "graphs": {
+    "inference": {
+      "deterministic_hash": "abad11ae5b30b53a721ae4284f2b9776aa78a55f93c82177b128e8f2f671932b",
+      "evidence_summary": {
+        "nodes_with_module_attribution": 1039,
+        "nodes_with_tensor_metadata": 1191,
+        "raw_edge_count": 1379,
+        "raw_node_count": 1193
+      },
+      "main": {
+        "capture_profile": {
+          "dynamic": false,
+          "exporter": "transformers.exporters.DynamoExporter",
+          "model_flags": {
+            "training": false,
+            "use_cache": false
+          },
+          "sample_inputs": {
+            "attention_mask": {
+              "dtype": "int64",
+              "shape": [
+                1,
+                3
+              ]
+            },
+            "input_ids": {
+              "dtype": "int64",
+              "shape": [
+                1,
+                3
+              ]
+            }
+          },
+          "strict": false
+        },
+        "direction": "top_to_bottom",
+        "edges": [
+          {
+            "evidence_edge_count": 2,
+            "id": "decoder_layers__final_norm",
+            "source": "decoder_layers",
+            "target": "final_norm"
+          },
+          {
+            "evidence_edge_count": 3,
+            "id": "embedding__decoder_layers",
+            "source": "embedding",
+            "target": "decoder_layers"
+          },
+          {
+            "evidence_edge_count": 1,
+            "id": "final_norm__lm_head",
+            "source": "final_norm",
+            "target": "lm_head"
+          },
+          {
+            "evidence_edge_count": 16,
+            "id": "input__decoder_layers",
+            "source": "input",
+            "target": "decoder_layers"
+          },
+          {
+            "evidence_edge_count": 1,
+            "id": "input__embedding",
+            "source": "input",
+            "target": "embedding"
+          },
+          {
+            "evidence_edge_count": 1,
+            "id": "lm_head__output",
+            "source": "lm_head",
+            "target": "output"
+          }
+        ],
+        "id": "inference",
+        "nodes": [
+          {
+            "id": "input",
+            "kind": "input",
+            "label": "Tokenized Input",
+            "op_summary": {
+              "attention_mask": 1,
+              "input_ids": 1
+            },
+            "parameter_count": 0,
+            "tensor_shapes": [
+              "1 × 3"
+            ]
+          },
+          {
+            "id": "embedding",
+            "kind": "embedding",
+            "label": "Token Embedding",
+            "module_refs": [
+              "model.embed_tokens"
+            ],
+            "module_type": "Embedding",
+            "op_summary": {
+              "embedding": 1
+            },
+            "parameter_count": 134217728,
+            "parameters": [
+              {
+                "dtype": "bfloat16",
+                "name": "weight",
+                "numel": 134217728,
+                "requires_grad": true,
+                "shape": [
+                  65536,
+                  2048
+                ]
+              }
+            ],
+            "source_evidence": [
+              "sparse.py:189 in forward · return F.embedding("
+            ],
+            "tensor_shapes": [
+              "1 × 3 × 2048"
+            ]
+          },
+          {
+            "id": "decoder_layers",
+            "kind": "repeat",
+            "label": "Repeated Decoder Block",
+            "module_refs": [
+              "model.layers"
+            ],
+            "module_type": "ModuleList",
+            "op_summary": {
+              "<built-in function getitem>": 30,
+              "_assert_tensor_metadata": 118,
+              "add": 88,
+              "linear": 92,
+              "mean": 44,
+              "mul": 158,
+              "pow": 44,
+              "rsqrt": 44,
+              "slice": 34,
+              "to": 118,
+              "transpose": 44,
+              "unsqueeze": 44
+            },
+            "parameter_count": 0,
+            "source_evidence": [
+              "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)",
+              "modeling_lfm2.py:136 in forward · return self.w2(F.silu(self.w1(x)) * self.w3(x))",
+              "modeling_lfm2.py:239 in forward · query_states = self.q_layernorm(self.q_proj(hidden_states).view(*hidden_shape)).transpose(1, 2)",
+              "modeling_lfm2.py:240 in forward · key_states = self.k_layernorm(self.k_proj(hidden_states).view(*hidden_shape)).transpose(1, 2)"
+            ],
+            "tensor_shapes": [
+              "1 × 1 × 3 × 64",
+              "1 × 2048 × 3",
+              "1 × 2048 × 5",
+              "1 × 3 × 1",
+              "1 × 3 × 2048",
+              "1 × 3 × 32 × 1",
+              "1 × 3 × 32 × 64",
+              "1 × 3 × 512",
+              "1 × 3 × 6144",
+              "1 × 3 × 8 × 1",
+              "1 × 3 × 8 × 64",
+              "1 × 3 × 8192"
+            ]
+          },
+          {
+            "id": "final_norm",
+            "kind": "normalization",
+            "label": "RMSNorm",
+            "module_refs": [
+              "model.embedding_norm"
+            ],
+            "module_type": "Lfm2RMSNorm",
+            "op_summary": {
+              "_assert_tensor_metadata": 2,
+              "add": 1,
+              "mean": 1,
+              "mul": 2,
+              "pow": 1,
+              "rsqrt": 1,
+              "to": 2
+            },
+            "parameter_count": 2048,
+            "parameters": [
+              {
+                "dtype": "bfloat16",
+                "name": "weight",
+                "numel": 2048,
+                "requires_grad": true,
+                "shape": [
+                  2048
+                ]
+              }
+            ],
+            "source_evidence": [
+              "modeling_lfm2.py:56 in forward · hidden_states = hidden_states.to(torch.float32)",
+              "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)",
+              "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+              "modeling_lfm2.py:59 in forward · return self.weight * hidden_states.to(input_dtype)"
+            ],
+            "tensor_shapes": [
+              "1 × 3 × 1",
+              "1 × 3 × 2048"
+            ]
+          },
+          {
+            "id": "lm_head",
+            "kind": "prediction",
+            "label": "LM Head",
+            "module_refs": [
+              "lm_head"
+            ],
+            "module_type": "Linear",
+            "op_summary": {
+              "linear": 1
+            },
+            "parameter_count": 134217728,
+            "parameters": [
+              {
+                "dtype": "bfloat16",
+                "name": "weight",
+                "numel": 134217728,
+                "requires_grad": true,
+                "shape": [
+                  65536,
+                  2048
+                ]
+              }
+            ],
+            "source_evidence": [
+              "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+            ],
+            "tensor_shapes": [
+              "1 × 3 × 65536"
+            ]
+          },
+          {
+            "id": "output",
+            "kind": "output",
+            "label": "Model Output",
+            "op_summary": {
+              "output": 1
+            },
+            "parameter_count": 0
+          }
+        ],
+        "repeat_groups": [
+          {
+            "container_module": "model.layers",
+            "count": 16,
+            "id": "decoder_layers",
+            "variants": [
+              {
+                "graph": {
+                  "edges": [
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__conv",
+                      "source": "$input",
+                      "target": "conv"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__operator_norm",
+                      "source": "$input",
+                      "target": "operator_norm"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__residual_1",
+                      "source": "$input",
+                      "target": "residual_1"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "conv__residual_1",
+                      "source": "conv",
+                      "target": "residual_1"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "feed_forward__residual_2",
+                      "source": "feed_forward",
+                      "target": "residual_2"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "ffn_norm__feed_forward",
+                      "source": "ffn_norm",
+                      "target": "feed_forward"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "operator_norm__conv",
+                      "source": "operator_norm",
+                      "target": "conv"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "residual_1__ffn_norm",
+                      "source": "residual_1",
+                      "target": "ffn_norm"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "residual_1__residual_2",
+                      "source": "residual_1",
+                      "target": "residual_2"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "residual_2__$output",
+                      "source": "residual_2",
+                      "target": "$output"
+                    }
+                  ],
+                  "id": "model.layers.0",
+                  "nodes": [
+                    {
+                      "attributes": {
+                        "formula": "Y = X · rsqrt(mean(X²) + ε) · γ",
+                        "subtract_mean": false
+                      },
+                      "detail_graph_ref": "model.layers.0.operator_norm::detail",
+                      "id": "operator_norm",
+                      "kind": "normalization",
+                      "label": "RMSNorm",
+                      "module_refs": [
+                        "model.layers.0.operator_norm"
+                      ],
+                      "module_type": "Lfm2RMSNorm",
+                      "op_summary": {
+                        "_assert_tensor_metadata": 2,
+                        "add": 1,
+                        "mean": 1,
+                        "mul": 2,
+                        "pow": 1,
+                        "rsqrt": 1,
+                        "to": 2
+                      },
+                      "order": 0,
+                      "parameter_count": 2048,
+                      "parameters": [
+                        {
+                          "dtype": "bfloat16",
+                          "name": "weight",
+                          "numel": 2048,
+                          "requires_grad": true,
+                          "shape": [
+                            2048
+                          ]
+                        }
+                      ],
+                      "source_evidence": [
+                        "modeling_lfm2.py:56 in forward · hidden_states = hidden_states.to(torch.float32)",
+                        "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)",
+                        "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+                        "modeling_lfm2.py:59 in forward · return self.weight * hidden_states.to(input_dtype)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 1",
+                        "1 × 3 × 2048"
+                      ]
+                    },
+                    {
+                      "id": "conv",
+                      "kind": "module",
+                      "label": "Module",
+                      "module_refs": [
+                        "model.layers.0.conv"
+                      ],
+                      "module_type": "Lfm2ShortConv",
+                      "op_summary": {
+                        "<built-in function getitem>": 3,
+                        "_assert_tensor_metadata": 3,
+                        "chunk": 1,
+                        "conv1d": 1,
+                        "linear": 2,
+                        "mul": 3,
+                        "slice": 1,
+                        "squeeze": 1,
+                        "to": 3,
+                        "transpose": 2,
+                        "unsqueeze": 2
+                      },
+                      "order": 1,
+                      "parameter_count": 16783360,
+                      "source_evidence": [
+                        "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)",
+                        "modeling_lfm2.py:359 in forward · hidden_states = apply_mask_to_padding_states(hidden_states, attention_mask)",
+                        "modeling_lfm2.py:360 in forward · BCx = self.in_proj(hidden_states).transpose(-1, -2)",
+                        "modeling_lfm2.py:361 in forward · B, C, x = BCx.chunk(3, dim=-2)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 2048 × 3",
+                        "1 × 2048 × 5",
+                        "1 × 3 × 1",
+                        "1 × 3 × 2048",
+                        "1 × 3 × 6144",
+                        "1 × 6144 × 3",
+                        "2048 × 1 × 3",
+                        "2048 × 3"
+                      ]
+                    },
+                    {
+                      "id": "residual_1",
+                      "kind": "residual",
+                      "label": "Residual Add",
+                      "op_summary": {
+                        "add": 1
+                      },
+                      "order": 2,
+                      "parameter_count": 0,
+                      "source_evidence": [
+                        "modeling_lfm2.py:431 in forward · hidden_states = hidden_states + residual"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 2048"
+                      ]
+                    },
+                    {
+                      "attributes": {
+                        "formula": "Y = X · rsqrt(mean(X²) + ε) · γ",
+                        "subtract_mean": false
+                      },
+                      "detail_graph_ref": "model.layers.0.ffn_norm::detail",
+                      "id": "ffn_norm",
+                      "kind": "normalization",
+                      "label": "RMSNorm",
+                      "module_refs": [
+                        "model.layers.0.ffn_norm"
+                      ],
+                      "module_type": "Lfm2RMSNorm",
+                      "op_summary": {
+                        "_assert_tensor_metadata": 2,
+                        "add": 1,
+                        "mean": 1,
+                        "mul": 2,
+                        "pow": 1,
+                        "rsqrt": 1,
+                        "to": 2
+                      },
+                      "order": 3,
+                      "parameter_count": 2048,
+                      "parameters": [
+                        {
+                          "dtype": "bfloat16",
+                          "name": "weight",
+                          "numel": 2048,
+                          "requires_grad": true,
+                          "shape": [
+                            2048
+                          ]
+                        }
+                      ],
+                      "source_evidence": [
+                        "modeling_lfm2.py:56 in forward · hidden_states = hidden_states.to(torch.float32)",
+                        "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)",
+                        "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+                        "modeling_lfm2.py:59 in forward · return self.weight * hidden_states.to(input_dtype)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 1",
+                        "1 × 3 × 2048"
+                      ]
+                    },
+                    {
+                      "detail_graph_ref": "model.layers.0.feed_forward::detail",
+                      "id": "feed_forward",
+                      "kind": "mlp",
+                      "label": "MLP",
+                      "module_refs": [
+                        "model.layers.0.feed_forward"
+                      ],
+                      "module_type": "Lfm2MLP",
+                      "op_summary": {
+                        "linear": 3,
+                        "mul": 1,
+                        "silu": 1
+                      },
+                      "order": 4,
+                      "parameter_count": 50331648,
+                      "source_evidence": [
+                        "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)",
+                        "modeling_lfm2.py:136 in forward · return self.w2(F.silu(self.w1(x)) * self.w3(x))"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 2048",
+                        "1 × 3 × 8192"
+                      ]
+                    },
+                    {
+                      "id": "residual_2",
+                      "kind": "residual",
+                      "label": "Residual Add",
+                      "op_summary": {
+                        "add": 1
+                      },
+                      "order": 5,
+                      "parameter_count": 0,
+                      "source_evidence": [
+                        "modeling_lfm2.py:432 in forward · hidden_states = hidden_states + self.feed_forward(self.ffn_norm(hidden_states))"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 2048"
+                      ]
+                    }
+                  ],
+                  "ports": [
+                    {
+                      "direction": "input",
+                      "id": "$input"
+                    },
+                    {
+                      "direction": "output",
+                      "id": "$output"
+                    }
+                  ],
+                  "raw_region_node_count": 49,
+                  "source_module": "model.layers.0",
+                  "unresolved_region_nodes": 0
+                },
+                "id": "variant_0",
+                "indices": [
+                  0,
+                  1,
+                  3,
+                  4,
+                  6,
+                  7,
+                  9,
+                  11,
+                  13,
+                  15
+                ],
+                "label": "MLP",
+                "module_type": "Lfm2DecoderLayer",
+                "representative_module": "model.layers.0"
+              },
+              {
+                "graph": {
+                  "edges": [
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__operator_norm",
+                      "source": "$input",
+                      "target": "operator_norm"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__residual_1",
+                      "source": "$input",
+                      "target": "residual_1"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__self_attn",
+                      "source": "$input",
+                      "target": "self_attn"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "feed_forward__residual_2",
+                      "source": "feed_forward",
+                      "target": "residual_2"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "ffn_norm__feed_forward",
+                      "source": "ffn_norm",
+                      "target": "feed_forward"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "operator_norm__self_attn",
+                      "source": "operator_norm",
+                      "target": "self_attn"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "residual_1__ffn_norm",
+                      "source": "residual_1",
+                      "target": "ffn_norm"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "residual_1__residual_2",
+                      "source": "residual_1",
+                      "target": "residual_2"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "residual_2__$output",
+                      "source": "residual_2",
+                      "target": "$output"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "self_attn__residual_1",
+                      "source": "self_attn",
+                      "target": "residual_1"
+                    }
+                  ],
+                  "id": "model.layers.2",
+                  "nodes": [
+                    {
+                      "attributes": {
+                        "formula": "Y = X · rsqrt(mean(X²) + ε) · γ",
+                        "subtract_mean": false
+                      },
+                      "detail_graph_ref": "model.layers.2.operator_norm::detail",
+                      "id": "operator_norm",
+                      "kind": "normalization",
+                      "label": "RMSNorm",
+                      "module_refs": [
+                        "model.layers.2.operator_norm"
+                      ],
+                      "module_type": "Lfm2RMSNorm",
+                      "op_summary": {
+                        "_assert_tensor_metadata": 2,
+                        "add": 1,
+                        "mean": 1,
+                        "mul": 2,
+                        "pow": 1,
+                        "rsqrt": 1,
+                        "to": 2
+                      },
+                      "order": 0,
+                      "parameter_count": 2048,
+                      "parameters": [
+                        {
+                          "dtype": "bfloat16",
+                          "name": "weight",
+                          "numel": 2048,
+                          "requires_grad": true,
+                          "shape": [
+                            2048
+                          ]
+                        }
+                      ],
+                      "source_evidence": [
+                        "modeling_lfm2.py:56 in forward · hidden_states = hidden_states.to(torch.float32)",
+                        "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)",
+                        "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+                        "modeling_lfm2.py:59 in forward · return self.weight * hidden_states.to(input_dtype)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 1",
+                        "1 × 3 × 2048"
+                      ]
+                    },
+                    {
+                      "detail_graph_ref": "model.layers.2.self_attn::detail",
+                      "id": "self_attn",
+                      "kind": "attention",
+                      "label": "Attention",
+                      "module_refs": [
+                        "model.layers.2.self_attn"
+                      ],
+                      "module_type": "Lfm2Attention",
+                      "op_summary": {
+                        "_assert_tensor_metadata": 4,
+                        "add": 4,
+                        "linear": 4,
+                        "mean": 2,
+                        "mul": 8,
+                        "pow": 2,
+                        "reshape": 3,
+                        "slice": 4,
+                        "to": 4,
+                        "transpose": 4,
+                        "unsqueeze": 4,
+                        "view": 3
+                      },
+                      "order": 1,
+                      "parameter_count": 10485888,
+                      "source_evidence": [
+                        "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)",
+                        "modeling_lfm2.py:239 in forward · query_states = self.q_layernorm(self.q_proj(hidden_states).view(*hidden_shape)).transpose(1, 2)",
+                        "modeling_lfm2.py:240 in forward · key_states = self.k_layernorm(self.k_proj(hidden_states).view(*hidden_shape)).transpose(1, 2)",
+                        "modeling_lfm2.py:241 in forward · value_states = self.v_proj(hidden_states).view(*hidden_shape).transpose(1, 2)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 1 × 3 × 64",
+                        "1 × 3 × 2048",
+                        "1 × 3 × 32 × 1",
+                        "1 × 3 × 32 × 64",
+                        "1 × 3 × 512",
+                        "1 × 3 × 8 × 1",
+                        "1 × 3 × 8 × 64",
+                        "1 × 32 × 3 × 32",
+                        "1 × 32 × 3 × 64",
+                        "1 × 8 × 1 × 3 × 64",
+                        "1 × 8 × 3 × 32",
+                        "1 × 8 × 3 × 64"
+                      ]
+                    },
+                    {
+                      "id": "residual_1",
+                      "kind": "residual",
+                      "label": "Residual Add",
+                      "op_summary": {
+                        "add": 1
+                      },
+                      "order": 2,
+                      "parameter_count": 0,
+                      "source_evidence": [
+                        "modeling_lfm2.py:431 in forward · hidden_states = hidden_states + residual"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 2048"
+                      ]
+                    },
+                    {
+                      "attributes": {
+                        "formula": "Y = X · rsqrt(mean(X²) + ε) · γ",
+                        "subtract_mean": false
+                      },
+                      "detail_graph_ref": "model.layers.2.ffn_norm::detail",
+                      "id": "ffn_norm",
+                      "kind": "normalization",
+                      "label": "RMSNorm",
+                      "module_refs": [
+                        "model.layers.2.ffn_norm"
+                      ],
+                      "module_type": "Lfm2RMSNorm",
+                      "op_summary": {
+                        "_assert_tensor_metadata": 2,
+                        "add": 1,
+                        "mean": 1,
+                        "mul": 2,
+                        "pow": 1,
+                        "rsqrt": 1,
+                        "to": 2
+                      },
+                      "order": 3,
+                      "parameter_count": 2048,
+                      "parameters": [
+                        {
+                          "dtype": "bfloat16",
+                          "name": "weight",
+                          "numel": 2048,
+                          "requires_grad": true,
+                          "shape": [
+                            2048
+                          ]
+                        }
+                      ],
+                      "source_evidence": [
+                        "modeling_lfm2.py:56 in forward · hidden_states = hidden_states.to(torch.float32)",
+                        "modeling_lfm2.py:57 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)",
+                        "modeling_lfm2.py:58 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+                        "modeling_lfm2.py:59 in forward · return self.weight * hidden_states.to(input_dtype)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 1",
+                        "1 × 3 × 2048"
+                      ]
+                    },
+                    {
+                      "detail_graph_ref": "model.layers.2.feed_forward::detail",
+                      "id": "feed_forward",
+                      "kind": "mlp",
+                      "label": "MLP",
+                      "module_refs": [
+                        "model.layers.2.feed_forward"
+                      ],
+                      "module_type": "Lfm2MLP",
+                      "op_summary": {
+                        "linear": 3,
+                        "mul": 1,
+                        "silu": 1
+                      },
+                      "order": 4,
+                      "parameter_count": 50331648,
+                      "source_evidence": [
+                        "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)",
+                        "modeling_lfm2.py:136 in forward · return self.w2(F.silu(self.w1(x)) * self.w3(x))"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 2048",
+                        "1 × 3 × 8192"
+                      ]
+                    },
+                    {
+                      "id": "residual_2",
+                      "kind": "residual",
+                      "label": "Residual Add",
+                      "op_summary": {
+                        "add": 1
+                      },
+                      "order": 5,
+                      "parameter_count": 0,
+                      "source_evidence": [
+                        "modeling_lfm2.py:432 in forward · hidden_states = hidden_states + self.feed_forward(self.ffn_norm(hidden_states))"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 2048"
+                      ]
+                    }
+                  ],
+                  "ports": [
+                    {
+                      "direction": "input",
+                      "id": "$input"
+                    },
+                    {
+                      "direction": "output",
+                      "id": "$output"
+                    }
+                  ],
+                  "raw_region_node_count": 83,
+                  "source_module": "model.layers.2",
+                  "unresolved_region_nodes": 0
+                },
+                "id": "variant_1",
+                "indices": [
+                  2,
+                  5,
+                  8,
+                  10,
+                  12,
+                  14
+                ],
+                "label": "Attention + MLP",
+                "module_type": "Lfm2DecoderLayer",
+                "representative_module": "model.layers.2"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "checks": {
+          "all_main_edges_have_evidence": true,
+          "deterministic_reduction": true,
+          "exact_layer_plan": true,
+          "main_nodes_present": true,
+          "main_source_to_sink_reachable": true,
+          "variant_residuals_present": true,
+          "variant_source_to_sink_reachable": true
+        },
+        "passed": true
+      }
+    }
+  },
+  "model": {
+    "config_class": "Lfm2Config",
+    "input_modalities": [
+      "text"
+    ],
+    "model_class": "Lfm2ForCausalLM",
+    "model_type": "lfm2",
+    "module_count": 201,
+    "parameter_count": 1170340608
+  }
+}

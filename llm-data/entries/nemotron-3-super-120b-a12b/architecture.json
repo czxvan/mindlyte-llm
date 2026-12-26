@@ -1,0 +1,2222 @@
+{
+  "$schema": "mindlyte-llm-arch-spec/3",
+  "definitions": {
+    "model.layers.0.norm::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_pow",
+          "source": "$input",
+          "target": "op_pow"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_rsqrt",
+          "source": "op_add",
+          "target": "op_rsqrt"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mean__op_add",
+          "source": "op_mean",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__$output",
+          "source": "op_mul",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_pow__op_mean",
+          "source": "op_pow",
+          "target": "op_mean"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rsqrt__op_mul",
+          "source": "op_rsqrt",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.0.norm::detail",
+      "nodes": [
+        {
+          "id": "op_pow",
+          "kind": "elementwise",
+          "label": "Power",
+          "module_refs": [
+            "model.layers.0.norm"
+          ],
+          "op_summary": {
+            "pow": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_nemotron_h.py:587 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 4096"
+          ]
+        },
+        {
+          "id": "op_mean",
+          "kind": "reduction",
+          "label": "Mean",
+          "module_refs": [
+            "model.layers.0.norm"
+          ],
+          "op_summary": {
+            "mean": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_nemotron_h.py:587 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.0.norm"
+          ],
+          "op_summary": {
+            "add": 1
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_nemotron_h.py:588 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_rsqrt",
+          "kind": "normalization",
+          "label": "Reciprocal Square Root",
+          "module_refs": [
+            "model.layers.0.norm"
+          ],
+          "op_summary": {
+            "rsqrt": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_nemotron_h.py:588 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.0.norm"
+          ],
+          "op_summary": {
+            "mul": 2
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_nemotron_h.py:588 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+            "modeling_nemotron_h.py:589 in forward · return self.weight * hidden_states.to(input_dtype)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 4096"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 10,
+      "source_module": "model.layers.0.norm",
+      "unresolved_region_nodes": 4
+    },
+    "model.layers.1.mixer.experts::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__act_fn",
+          "source": "$input",
+          "target": "act_fn"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_cumsum",
+          "source": "$input",
+          "target": "op_cumsum"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_index",
+          "source": "$input",
+          "target": "op_index"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "act_fn__op_mul",
+          "source": "act_fn",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_cumsum__act_fn",
+          "source": "op_cumsum",
+          "target": "act_fn"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_cumsum__op_mul",
+          "source": "op_cumsum",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_index__act_fn",
+          "source": "op_index",
+          "target": "act_fn"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_index__op_mul",
+          "source": "op_index",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_index__op_sum",
+          "source": "op_index",
+          "target": "op_sum"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__op_index",
+          "source": "op_mul",
+          "target": "op_index"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_sum__$output",
+          "source": "op_sum",
+          "target": "$output"
+        }
+      ],
+      "id": "model.layers.1.mixer.experts::detail",
+      "nodes": [
+        {
+          "id": "op_cumsum",
+          "kind": "reduction",
+          "label": "Cumulative Sum",
+          "module_refs": [
+            "model.layers.1.mixer.experts"
+          ],
+          "op_summary": {
+            "cumsum": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "moe.py:570 in forward · return experts_forward(self, *args, **kwargs)"
+          ],
+          "tensor_shapes": [
+            "512"
+          ]
+        },
+        {
+          "id": "act_fn",
+          "kind": "activation",
+          "label": "Act Fn",
+          "module_refs": [
+            "model.layers.1.mixer.experts.act_fn"
+          ],
+          "module_type": "ReLUSquaredActivation",
+          "op_summary": {
+            "relu": 1,
+            "square": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "activations.py:212 in forward · relu_applied = nn.functional.relu(input)",
+            "activations.py:213 in forward · squared = torch.square(relu_applied)"
+          ],
+          "tensor_shapes": [
+            "66 × 2688"
+          ]
+        },
+        {
+          "id": "op_index",
+          "kind": "routing",
+          "label": "Index / Gather",
+          "module_refs": [
+            "model.layers.1.mixer.experts"
+          ],
+          "op_summary": {
+            "index": 3
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "moe.py:570 in forward · return experts_forward(self, *args, **kwargs)"
+          ],
+          "tensor_shapes": [
+            "66",
+            "66 × 1024"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.1.mixer.experts"
+          ],
+          "op_summary": {
+            "mul": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "moe.py:570 in forward · return experts_forward(self, *args, **kwargs)"
+          ],
+          "tensor_shapes": [
+            "66 × 1024"
+          ]
+        },
+        {
+          "id": "op_sum",
+          "kind": "reduction",
+          "label": "Sum",
+          "module_refs": [
+            "model.layers.1.mixer.experts"
+          ],
+          "op_summary": {
+            "sum": 1
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "moe.py:570 in forward · return experts_forward(self, *args, **kwargs)"
+          ],
+          "tensor_shapes": [
+            "3 × 1024"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 37,
+      "source_module": "model.layers.1.mixer.experts",
+      "unresolved_region_nodes": 29
+    },
+    "model.layers.1.mixer.shared_experts::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__up_proj",
+          "source": "$input",
+          "target": "up_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "act_fn__down_proj",
+          "source": "act_fn",
+          "target": "down_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "down_proj__$output",
+          "source": "down_proj",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "up_proj__act_fn",
+          "source": "up_proj",
+          "target": "act_fn"
+        }
+      ],
+      "id": "model.layers.1.mixer.shared_experts::detail",
+      "nodes": [
+        {
+          "id": "up_proj",
+          "kind": "projection",
+          "label": "Up Projection",
+          "module_refs": [
+            "model.layers.1.mixer.shared_experts.up_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 0,
+          "parameter_count": 22020096,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 22020096,
+              "requires_grad": true,
+              "shape": [
+                5376,
+                4096
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 5376"
+          ]
+        },
+        {
+          "id": "act_fn",
+          "kind": "activation",
+          "label": "Act Fn",
+          "module_refs": [
+            "model.layers.1.mixer.shared_experts.act_fn"
+          ],
+          "module_type": "ReLUSquaredActivation",
+          "op_summary": {
+            "relu": 1,
+            "square": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "activations.py:212 in forward · relu_applied = nn.functional.relu(input)",
+            "activations.py:213 in forward · squared = torch.square(relu_applied)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 5376"
+          ]
+        },
+        {
+          "id": "down_proj",
+          "kind": "projection",
+          "label": "Down Projection",
+          "module_refs": [
+            "model.layers.1.mixer.shared_experts.down_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 2,
+          "parameter_count": 22020096,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 22020096,
+              "requires_grad": true,
+              "shape": [
+                4096,
+                5376
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 4096"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 4,
+      "source_module": "model.layers.1.mixer.shared_experts",
+      "unresolved_region_nodes": 0
+    },
+    "model.layers.1.mixer::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__fc1_latent_proj",
+          "source": "$input",
+          "target": "fc1_latent_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__gate",
+          "source": "$input",
+          "target": "gate"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__shared_experts",
+          "source": "$input",
+          "target": "shared_experts"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "experts__fc2_latent_proj",
+          "source": "experts",
+          "target": "fc2_latent_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "fc1_latent_proj__experts",
+          "source": "fc1_latent_proj",
+          "target": "experts"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "fc2_latent_proj__op_add",
+          "source": "fc2_latent_proj",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "gate__experts",
+          "source": "gate",
+          "target": "experts"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__$output",
+          "source": "op_add",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "shared_experts__op_add",
+          "source": "shared_experts",
+          "target": "op_add"
+        }
+      ],
+      "id": "model.layers.1.mixer::detail",
+      "nodes": [
+        {
+          "id": "fc1_latent_proj",
+          "kind": "projection",
+          "label": "Fc1 Latent Proj",
+          "module_refs": [
+            "model.layers.1.mixer.fc1_latent_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 0,
+          "parameter_count": 4194304,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 4194304,
+              "requires_grad": true,
+              "shape": [
+                1024,
+                4096
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "3 × 1024"
+          ]
+        },
+        {
+          "id": "gate",
+          "kind": "module",
+          "label": "Router / Gate",
+          "module_refs": [
+            "model.layers.1.mixer.gate"
+          ],
+          "module_type": "NemotronHTopkRouter",
+          "op_summary": {
+            "<built-in function getitem>": 6,
+            "_assert_tensor_metadata": 3,
+            "add": 2,
+            "linear": 1,
+            "scatter_": 1,
+            "sigmoid": 1,
+            "sum": 2,
+            "to": 3,
+            "topk": 3,
+            "unsqueeze": 1,
+            "view": 2,
+            "zeros_like": 1
+          },
+          "order": 1,
+          "parameter_count": 2097152,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 2097152,
+              "requires_grad": true,
+              "shape": [
+                512,
+                4096
+              ]
+            }
+          ],
+          "source_evidence": [
+            "modeling_nemotron_h.py:729 in forward · hidden_states = hidden_states.view(-1, self.hidden_dim)",
+            "modeling_nemotron_h.py:730 in forward · router_logits = F.linear(hidden_states.type(torch.float32), self.weight.type(torch.float32))",
+            "modeling_nemotron_h.py:731 in forward · scores = router_logits.sigmoid()",
+            "modeling_nemotron_h.py:732 in forward · scores_for_choice = scores + self.e_score_correction_bias"
+          ],
+          "tensor_shapes": [
+            "3 × 1",
+            "3 × 1 × 1",
+            "3 × 1 × 2",
+            "3 × 1 × 512",
+            "3 × 22",
+            "3 × 4096",
+            "3 × 512",
+            "512 × 4096"
+          ]
+        },
+        {
+          "detail_graph_ref": "model.layers.1.mixer.shared_experts::detail",
+          "id": "shared_experts",
+          "kind": "moe",
+          "label": "Shared Experts",
+          "module_refs": [
+            "model.layers.1.mixer.shared_experts"
+          ],
+          "module_type": "NemotronHMLP",
+          "op_summary": {
+            "linear": 2,
+            "relu": 1,
+            "square": 1
+          },
+          "order": 2,
+          "parameter_count": 44040192,
+          "source_evidence": [
+            "activations.py:212 in forward · relu_applied = nn.functional.relu(input)",
+            "activations.py:213 in forward · squared = torch.square(relu_applied)",
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 4096",
+            "1 × 3 × 5376"
+          ]
+        },
+        {
+          "detail_graph_ref": "model.layers.1.mixer.experts::detail",
+          "id": "experts",
+          "kind": "moe",
+          "label": "Experts",
+          "module_refs": [
+            "model.layers.1.mixer.experts"
+          ],
+          "module_type": "NemotronHExperts",
+          "op_summary": {
+            "<built-in function getitem>": 2,
+            "_assert_tensor_metadata": 4,
+            "_grouped_mm": 2,
+            "floor_divide": 1,
+            "histc": 1,
+            "index": 3,
+            "masked_fill_": 2,
+            "reshape": 2,
+            "sort": 1,
+            "to": 4,
+            "transpose": 2,
+            "unsqueeze": 2
+          },
+          "order": 3,
+          "parameter_count": 2818572288,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "up_proj",
+              "numel": 1409286144,
+              "requires_grad": true,
+              "shape": [
+                512,
+                2688,
+                1024
+              ]
+            },
+            {
+              "dtype": "bfloat16",
+              "name": "down_proj",
+              "numel": 1409286144,
+              "requires_grad": true,
+              "shape": [
+                512,
+                1024,
+                2688
+              ]
+            }
+          ],
+          "source_evidence": [
+            "activations.py:212 in forward · relu_applied = nn.functional.relu(input)",
+            "activations.py:213 in forward · squared = torch.square(relu_applied)",
+            "moe.py:570 in forward · return experts_forward(self, *args, **kwargs)"
+          ],
+          "tensor_shapes": [
+            "3 × 1024",
+            "3 × 22 × 1024",
+            "512",
+            "512 × 1024 × 2688",
+            "512 × 2688 × 1024",
+            "66",
+            "66 × 1",
+            "66 × 1024",
+            "66 × 2688"
+          ]
+        },
+        {
+          "id": "fc2_latent_proj",
+          "kind": "projection",
+          "label": "Fc2 Latent Proj",
+          "module_refs": [
+            "model.layers.1.mixer.fc2_latent_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 4,
+          "parameter_count": 4194304,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 4194304,
+              "requires_grad": true,
+              "shape": [
+                4096,
+                1024
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "3 × 4096"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.1.mixer"
+          ],
+          "op_summary": {
+            "add": 1
+          },
+          "order": 5,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_nemotron_h.py:711 in forward · hidden_states = hidden_states + self.shared_experts(residuals)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 4096"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 79,
+      "source_module": "model.layers.1.mixer",
+      "unresolved_region_nodes": 2
+    },
+    "model.layers.1.norm::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_pow",
+          "source": "$input",
+          "target": "op_pow"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_rsqrt",
+          "source": "op_add",
+          "target": "op_rsqrt"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mean__op_add",
+          "source": "op_mean",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__$output",
+          "source": "op_mul",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_pow__op_mean",
+          "source": "op_pow",
+          "target": "op_mean"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rsqrt__op_mul",
+          "source": "op_rsqrt",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.1.norm::detail",
+      "nodes": [
+        {
+          "id": "op_pow",
+          "kind": "elementwise",
+          "label": "Power",
+          "module_refs": [
+            "model.layers.1.norm"
+          ],
+          "op_summary": {
+            "pow": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_nemotron_h.py:587 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 4096"
+          ]
+        },
+        {
+          "id": "op_mean",
+          "kind": "reduction",
+          "label": "Mean",
+          "module_refs": [
+            "model.layers.1.norm"
+          ],
+          "op_summary": {
+            "mean": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_nemotron_h.py:587 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.1.norm"
+          ],
+          "op_summary": {
+            "add": 1
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_nemotron_h.py:588 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_rsqrt",
+          "kind": "normalization",
+          "label": "Reciprocal Square Root",
+          "module_refs": [
+            "model.layers.1.norm"
+          ],
+          "op_summary": {
+            "rsqrt": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_nemotron_h.py:588 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.1.norm"
+          ],
+          "op_summary": {
+            "mul": 2
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_nemotron_h.py:588 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+            "modeling_nemotron_h.py:589 in forward · return self.weight * hidden_states.to(input_dtype)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 4096"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 10,
+      "source_module": "model.layers.1.norm",
+      "unresolved_region_nodes": 4
+    },
+    "model.layers.7.mixer::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__k_proj",
+          "source": "$input",
+          "target": "k_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_scaled_dot_product_attention",
+          "source": "$input",
+          "target": "op_scaled_dot_product_attention"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__q_proj",
+          "source": "$input",
+          "target": "q_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__v_proj",
+          "source": "$input",
+          "target": "v_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "k_proj__op_scaled_dot_product_attention",
+          "source": "k_proj",
+          "target": "op_scaled_dot_product_attention"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "o_proj__$output",
+          "source": "o_proj",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_scaled_dot_product_attention__o_proj",
+          "source": "op_scaled_dot_product_attention",
+          "target": "o_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "q_proj__op_scaled_dot_product_attention",
+          "source": "q_proj",
+          "target": "op_scaled_dot_product_attention"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "v_proj__op_scaled_dot_product_attention",
+          "source": "v_proj",
+          "target": "op_scaled_dot_product_attention"
+        }
+      ],
+      "id": "model.layers.7.mixer::detail",
+      "nodes": [
+        {
+          "id": "k_proj",
+          "kind": "projection",
+          "label": "K Projection",
+          "module_refs": [
+            "model.layers.7.mixer.k_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 0,
+          "parameter_count": 1048576,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 1048576,
+              "requires_grad": true,
+              "shape": [
+                256,
+                4096
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 256"
+          ]
+        },
+        {
+          "id": "q_proj",
+          "kind": "projection",
+          "label": "Q Projection",
+          "module_refs": [
+            "model.layers.7.mixer.q_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 1,
+          "parameter_count": 16777216,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 16777216,
+              "requires_grad": true,
+              "shape": [
+                4096,
+                4096
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 4096"
+          ]
+        },
+        {
+          "id": "v_proj",
+          "kind": "projection",
+          "label": "V Projection",
+          "module_refs": [
+            "model.layers.7.mixer.v_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 2,
+          "parameter_count": 1048576,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 1048576,
+              "requires_grad": true,
+              "shape": [
+                256,
+                4096
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 256"
+          ]
+        },
+        {
+          "id": "op_scaled_dot_product_attention",
+          "kind": "attention_core",
+          "label": "Scaled Dot-Product Attention",
+          "module_refs": [
+            "model.layers.7.mixer"
+          ],
+          "op_summary": {
+            "scaled_dot_product_attention": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_nemotron_h.py:865 in forward · attn_output, attn_weights = attention_interface("
+          ],
+          "tensor_shapes": [
+            "1 × 32 × 3 × 128"
+          ]
+        },
+        {
+          "id": "o_proj",
+          "kind": "projection",
+          "label": "Output Projection",
+          "module_refs": [
+            "model.layers.7.mixer.o_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 4,
+          "parameter_count": 16777216,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 16777216,
+              "requires_grad": true,
+              "shape": [
+                4096,
+                4096
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 4096"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 20,
+      "source_module": "model.layers.7.mixer",
+      "unresolved_region_nodes": 15
+    },
+    "model.layers.7.norm::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_pow",
+          "source": "$input",
+          "target": "op_pow"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_rsqrt",
+          "source": "op_add",
+          "target": "op_rsqrt"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mean__op_add",
+          "source": "op_mean",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__$output",
+          "source": "op_mul",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_pow__op_mean",
+          "source": "op_pow",
+          "target": "op_mean"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rsqrt__op_mul",
+          "source": "op_rsqrt",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.7.norm::detail",
+      "nodes": [
+        {
+          "id": "op_pow",
+          "kind": "elementwise",
+          "label": "Power",
+          "module_refs": [
+            "model.layers.7.norm"
+          ],
+          "op_summary": {
+            "pow": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_nemotron_h.py:587 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 4096"
+          ]
+        },
+        {
+          "id": "op_mean",
+          "kind": "reduction",
+          "label": "Mean",
+          "module_refs": [
+            "model.layers.7.norm"
+          ],
+          "op_summary": {
+            "mean": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_nemotron_h.py:587 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.7.norm"
+          ],
+          "op_summary": {
+            "add": 1
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_nemotron_h.py:588 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_rsqrt",
+          "kind": "normalization",
+          "label": "Reciprocal Square Root",
+          "module_refs": [
+            "model.layers.7.norm"
+          ],
+          "op_summary": {
+            "rsqrt": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_nemotron_h.py:588 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.7.norm"
+          ],
+          "op_summary": {
+            "mul": 2
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_nemotron_h.py:588 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+            "modeling_nemotron_h.py:589 in forward · return self.weight * hidden_states.to(input_dtype)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 4096"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 10,
+      "source_module": "model.layers.7.norm",
+      "unresolved_region_nodes": 4
+    }
+  },
+  "generated": {
+    "analyzer_version": "14",
+    "config_sha256": "699f34f0fc645d29ebffa5767fb59e6ae6ec98e3a4605485eb9913256d0df7e6",
+    "environment": {
+      "torch": "2.12.0+cpu",
+      "transformers": "5.16.1"
+    }
+  },
+  "graphs": {
+    "inference": {
+      "deterministic_hash": "223eb7c035bcf9ff132344f3ebd2cfbf6a431234e4982dd9c75b1cbae6ec5cb4",
+      "evidence_summary": {
+        "nodes_with_module_attribution": 10993,
+        "nodes_with_tensor_metadata": 11758,
+        "raw_edge_count": 13198,
+        "raw_node_count": 11759
+      },
+      "main": {
+        "capture_profile": {
+          "dynamic": false,
+          "exporter": "transformers.exporters.DynamoExporter",
+          "model_flags": {
+            "training": false,
+            "use_cache": false
+          },
+          "sample_inputs": {
+            "attention_mask": {
+              "dtype": "int64",
+              "shape": [
+                1,
+                3
+              ]
+            },
+            "input_ids": {
+              "dtype": "int64",
+              "shape": [
+                1,
+                3
+              ]
+            }
+          },
+          "strict": false
+        },
+        "direction": "top_to_bottom",
+        "edges": [
+          {
+            "evidence_edge_count": 2,
+            "id": "decoder_layers__final_norm",
+            "source": "decoder_layers",
+            "target": "final_norm"
+          },
+          {
+            "evidence_edge_count": 2,
+            "id": "embedding__decoder_layers",
+            "source": "embedding",
+            "target": "decoder_layers"
+          },
+          {
+            "evidence_edge_count": 1,
+            "id": "final_norm__lm_head",
+            "source": "final_norm",
+            "target": "lm_head"
+          },
+          {
+            "evidence_edge_count": 88,
+            "id": "input__decoder_layers",
+            "source": "input",
+            "target": "decoder_layers"
+          },
+          {
+            "evidence_edge_count": 1,
+            "id": "input__embedding",
+            "source": "input",
+            "target": "embedding"
+          },
+          {
+            "evidence_edge_count": 1,
+            "id": "lm_head__output",
+            "source": "lm_head",
+            "target": "output"
+          }
+        ],
+        "id": "inference",
+        "nodes": [
+          {
+            "id": "input",
+            "kind": "input",
+            "label": "Tokenized Input",
+            "op_summary": {
+              "attention_mask": 1,
+              "input_ids": 1
+            },
+            "parameter_count": 0,
+            "tensor_shapes": [
+              "1 × 3"
+            ]
+          },
+          {
+            "id": "embedding",
+            "kind": "embedding",
+            "label": "Token Embedding",
+            "module_refs": [
+              "model.embeddings"
+            ],
+            "module_type": "Embedding",
+            "op_summary": {
+              "embedding": 1
+            },
+            "parameter_count": 536870912,
+            "parameters": [
+              {
+                "dtype": "bfloat16",
+                "name": "weight",
+                "numel": 536870912,
+                "requires_grad": true,
+                "shape": [
+                  131072,
+                  4096
+                ]
+              }
+            ],
+            "source_evidence": [
+              "sparse.py:189 in forward · return F.embedding("
+            ],
+            "tensor_shapes": [
+              "1 × 3 × 4096"
+            ]
+          },
+          {
+            "id": "decoder_layers",
+            "kind": "repeat",
+            "label": "Repeated Decoder Block",
+            "module_refs": [
+              "model.layers"
+            ],
+            "module_type": "ModuleList",
+            "op_summary": {
+              "<built-in function getitem>": 560,
+              "_assert_tensor_metadata": 1184,
+              "add": 456,
+              "linear": 312,
+              "mul": 896,
+              "pad": 240,
+              "reshape": 384,
+              "sum": 360,
+              "to": 1184,
+              "transpose": 232,
+              "unsqueeze": 1016,
+              "view": 424
+            },
+            "parameter_count": 0,
+            "source_evidence": [
+              "activations.py:103 in forward · return nn.functional.silu(input)",
+              "activations.py:212 in forward · relu_applied = nn.functional.relu(input)",
+              "activations.py:213 in forward · squared = torch.square(relu_applied)",
+              "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+            ],
+            "tensor_shapes": [
+              "1 × 1 × 1 × 128 × 128 × 128",
+              "1 × 1 × 1 × 128 × 128 × 64",
+              "1 × 1 × 1 × 128 × 64 × 128",
+              "1 × 1 × 128 × 1 × 128 × 128",
+              "1 × 1 × 128 × 128",
+              "1 × 1 × 128 × 128 × 1",
+              "1 × 1 × 128 × 128 × 1 × 128",
+              "1 × 1 × 128 × 128 × 128",
+              "1 × 1 × 128 × 128 × 128 × 1",
+              "1 × 1 × 128 × 128 × 128 × 128",
+              "1 × 1 × 128 × 128 × 128 × 64",
+              "1 × 1 × 128 × 128 × 64"
+            ]
+          },
+          {
+            "id": "final_norm",
+            "kind": "normalization",
+            "label": "RMSNorm",
+            "module_refs": [
+              "model.norm_f"
+            ],
+            "module_type": "NemotronHRMSNorm",
+            "op_summary": {
+              "_assert_tensor_metadata": 2,
+              "add": 1,
+              "mean": 1,
+              "mul": 2,
+              "pow": 1,
+              "rsqrt": 1,
+              "to": 2
+            },
+            "parameter_count": 4096,
+            "parameters": [
+              {
+                "dtype": "bfloat16",
+                "name": "weight",
+                "numel": 4096,
+                "requires_grad": true,
+                "shape": [
+                  4096
+                ]
+              }
+            ],
+            "source_evidence": [
+              "modeling_nemotron_h.py:586 in forward · hidden_states = hidden_states.to(torch.float32)",
+              "modeling_nemotron_h.py:587 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)",
+              "modeling_nemotron_h.py:588 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+              "modeling_nemotron_h.py:589 in forward · return self.weight * hidden_states.to(input_dtype)"
+            ],
+            "tensor_shapes": [
+              "1 × 3 × 1",
+              "1 × 3 × 4096"
+            ]
+          },
+          {
+            "id": "lm_head",
+            "kind": "prediction",
+            "label": "LM Head",
+            "module_refs": [
+              "lm_head"
+            ],
+            "module_type": "Linear",
+            "op_summary": {
+              "linear": 1
+            },
+            "parameter_count": 536870912,
+            "parameters": [
+              {
+                "dtype": "bfloat16",
+                "name": "weight",
+                "numel": 536870912,
+                "requires_grad": true,
+                "shape": [
+                  131072,
+                  4096
+                ]
+              }
+            ],
+            "source_evidence": [
+              "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+            ],
+            "tensor_shapes": [
+              "1 × 3 × 131072"
+            ]
+          },
+          {
+            "id": "output",
+            "kind": "output",
+            "label": "Model Output",
+            "op_summary": {
+              "output": 1
+            },
+            "parameter_count": 0
+          }
+        ],
+        "repeat_groups": [
+          {
+            "container_module": "model.layers",
+            "count": 88,
+            "id": "decoder_layers",
+            "variants": [
+              {
+                "graph": {
+                  "edges": [
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__mixer",
+                      "source": "$input",
+                      "target": "mixer"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__norm",
+                      "source": "$input",
+                      "target": "norm"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__residual_1",
+                      "source": "$input",
+                      "target": "residual_1"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "mixer__residual_1",
+                      "source": "mixer",
+                      "target": "residual_1"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "norm__mixer",
+                      "source": "norm",
+                      "target": "mixer"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "residual_1__$output",
+                      "source": "residual_1",
+                      "target": "$output"
+                    }
+                  ],
+                  "id": "model.layers.0",
+                  "nodes": [
+                    {
+                      "attributes": {
+                        "formula": "Y = X · rsqrt(mean(X²) + ε) · γ",
+                        "subtract_mean": false
+                      },
+                      "detail_graph_ref": "model.layers.0.norm::detail",
+                      "id": "norm",
+                      "kind": "normalization",
+                      "label": "RMSNorm",
+                      "module_refs": [
+                        "model.layers.0.norm"
+                      ],
+                      "module_type": "NemotronHRMSNorm",
+                      "op_summary": {
+                        "_assert_tensor_metadata": 2,
+                        "add": 1,
+                        "mean": 1,
+                        "mul": 2,
+                        "pow": 1,
+                        "rsqrt": 1,
+                        "to": 2
+                      },
+                      "order": 0,
+                      "parameter_count": 4096,
+                      "parameters": [
+                        {
+                          "dtype": "bfloat16",
+                          "name": "weight",
+                          "numel": 4096,
+                          "requires_grad": true,
+                          "shape": [
+                            4096
+                          ]
+                        }
+                      ],
+                      "source_evidence": [
+                        "modeling_nemotron_h.py:586 in forward · hidden_states = hidden_states.to(torch.float32)",
+                        "modeling_nemotron_h.py:587 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)",
+                        "modeling_nemotron_h.py:588 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+                        "modeling_nemotron_h.py:589 in forward · return self.weight * hidden_states.to(input_dtype)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 1",
+                        "1 × 3 × 4096"
+                      ]
+                    },
+                    {
+                      "id": "mixer",
+                      "kind": "module",
+                      "label": "Module",
+                      "module_refs": [
+                        "model.layers.0.mixer"
+                      ],
+                      "module_type": "NemotronHMamba2Mixer",
+                      "op_summary": {
+                        "<built-in function getitem>": 6,
+                        "_assert_tensor_metadata": 16,
+                        "add": 4,
+                        "exp": 5,
+                        "mul": 16,
+                        "pad": 6,
+                        "reshape": 6,
+                        "slice": 4,
+                        "sum": 6,
+                        "to": 16,
+                        "unsqueeze": 22,
+                        "view": 5
+                      },
+                      "order": 1,
+                      "parameter_count": 109635968,
+                      "parameters": [
+                        {
+                          "dtype": "bfloat16",
+                          "name": "dt_bias",
+                          "numel": 128,
+                          "requires_grad": true,
+                          "shape": [
+                            128
+                          ]
+                        },
+                        {
+                          "dtype": "bfloat16",
+                          "name": "A_log",
+                          "numel": 128,
+                          "requires_grad": true,
+                          "shape": [
+                            128
+                          ]
+                        },
+                        {
+                          "dtype": "bfloat16",
+                          "name": "D",
+                          "numel": 128,
+                          "requires_grad": true,
+                          "shape": [
+                            128
+                          ]
+                        }
+                      ],
+                      "source_evidence": [
+                        "activations.py:103 in forward · return nn.functional.silu(input)",
+                        "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)",
+                        "modeling_nemotron_h.py:439 in forward · hidden_states = apply_mask_to_padding_states(hidden_states, attention_mask)",
+                        "modeling_nemotron_h.py:442 in forward · A = -torch.exp(self.A_log.float())"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 1 × 1 × 128 × 128 × 128",
+                        "1 × 1 × 1 × 128 × 128 × 64",
+                        "1 × 1 × 1 × 128 × 64 × 128",
+                        "1 × 1 × 128 × 1 × 128 × 128",
+                        "1 × 1 × 128 × 128",
+                        "1 × 1 × 128 × 128 × 1",
+                        "1 × 1 × 128 × 128 × 1 × 128",
+                        "1 × 1 × 128 × 128 × 128",
+                        "1 × 1 × 128 × 128 × 128 × 1",
+                        "1 × 1 × 128 × 128 × 128 × 128",
+                        "1 × 1 × 128 × 128 × 128 × 64",
+                        "1 × 1 × 128 × 128 × 64"
+                      ]
+                    },
+                    {
+                      "id": "residual_1",
+                      "kind": "residual",
+                      "label": "Residual Add",
+                      "op_summary": {
+                        "add": 1
+                      },
+                      "order": 2,
+                      "parameter_count": 0,
+                      "source_evidence": [
+                        "modeling_nemotron_h.py:940 in forward · hidden_states = residual + hidden_states"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 4096"
+                      ]
+                    }
+                  ],
+                  "ports": [
+                    {
+                      "direction": "input",
+                      "id": "$input"
+                    },
+                    {
+                      "direction": "output",
+                      "id": "$output"
+                    }
+                  ],
+                  "raw_region_node_count": 175,
+                  "source_module": "model.layers.0",
+                  "unresolved_region_nodes": 2
+                },
+                "id": "variant_0",
+                "indices": [
+                  0,
+                  2,
+                  4,
+                  6,
+                  9,
+                  11,
+                  13,
+                  15,
+                  18,
+                  20,
+                  22,
+                  24,
+                  27,
+                  29,
+                  31,
+                  33,
+                  35,
+                  38,
+                  40,
+                  42,
+                  44,
+                  46,
+                  49,
+                  51,
+                  53,
+                  55,
+                  57,
+                  60,
+                  62,
+                  64,
+                  66,
+                  68,
+                  71,
+                  73,
+                  75,
+                  77,
+                  80,
+                  82,
+                  84,
+                  86
+                ],
+                "label": "Decoder Layer",
+                "module_type": "NemotronHBlock",
+                "representative_module": "model.layers.0"
+              },
+              {
+                "graph": {
+                  "edges": [
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__norm",
+                      "source": "$input",
+                      "target": "norm"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__residual_1",
+                      "source": "$input",
+                      "target": "residual_1"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "mixer__residual_1",
+                      "source": "mixer",
+                      "target": "residual_1"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "norm__mixer",
+                      "source": "norm",
+                      "target": "mixer"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "residual_1__$output",
+                      "source": "residual_1",
+                      "target": "$output"
+                    }
+                  ],
+                  "id": "model.layers.1",
+                  "nodes": [
+                    {
+                      "attributes": {
+                        "formula": "Y = X · rsqrt(mean(X²) + ε) · γ",
+                        "subtract_mean": false
+                      },
+                      "detail_graph_ref": "model.layers.1.norm::detail",
+                      "id": "norm",
+                      "kind": "normalization",
+                      "label": "RMSNorm",
+                      "module_refs": [
+                        "model.layers.1.norm"
+                      ],
+                      "module_type": "NemotronHRMSNorm",
+                      "op_summary": {
+                        "_assert_tensor_metadata": 2,
+                        "add": 1,
+                        "mean": 1,
+                        "mul": 2,
+                        "pow": 1,
+                        "rsqrt": 1,
+                        "to": 2
+                      },
+                      "order": 0,
+                      "parameter_count": 4096,
+                      "parameters": [
+                        {
+                          "dtype": "bfloat16",
+                          "name": "weight",
+                          "numel": 4096,
+                          "requires_grad": true,
+                          "shape": [
+                            4096
+                          ]
+                        }
+                      ],
+                      "source_evidence": [
+                        "modeling_nemotron_h.py:586 in forward · hidden_states = hidden_states.to(torch.float32)",
+                        "modeling_nemotron_h.py:587 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)",
+                        "modeling_nemotron_h.py:588 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+                        "modeling_nemotron_h.py:589 in forward · return self.weight * hidden_states.to(input_dtype)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 1",
+                        "1 × 3 × 4096"
+                      ]
+                    },
+                    {
+                      "detail_graph_ref": "model.layers.1.mixer::detail",
+                      "id": "mixer",
+                      "kind": "moe",
+                      "label": "Sparse MoE",
+                      "module_refs": [
+                        "model.layers.1.mixer"
+                      ],
+                      "module_type": "NemotronHMoE",
+                      "op_summary": {
+                        "<built-in function getitem>": 8,
+                        "_assert_tensor_metadata": 7,
+                        "add": 3,
+                        "index": 3,
+                        "linear": 5,
+                        "mul": 2,
+                        "reshape": 3,
+                        "sum": 3,
+                        "to": 7,
+                        "topk": 3,
+                        "unsqueeze": 3,
+                        "view": 5
+                      },
+                      "order": 1,
+                      "parameter_count": 2873098240,
+                      "source_evidence": [
+                        "activations.py:212 in forward · relu_applied = nn.functional.relu(input)",
+                        "activations.py:213 in forward · squared = torch.square(relu_applied)",
+                        "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)",
+                        "modeling_nemotron_h.py:703 in forward · hidden_states = hidden_states.view(-1, hidden_states.shape[-1])"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 4096",
+                        "1 × 3 × 5376",
+                        "3 × 1",
+                        "3 × 1 × 1",
+                        "3 × 1 × 2",
+                        "3 × 1 × 512",
+                        "3 × 1024",
+                        "3 × 22",
+                        "3 × 22 × 1024",
+                        "3 × 4096",
+                        "3 × 512",
+                        "512"
+                      ]
+                    },
+                    {
+                      "id": "residual_1",
+                      "kind": "residual",
+                      "label": "Residual Add",
+                      "op_summary": {
+                        "add": 1
+                      },
+                      "order": 2,
+                      "parameter_count": 0,
+                      "source_evidence": [
+                        "modeling_nemotron_h.py:940 in forward · hidden_states = residual + hidden_states"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 4096"
+                      ]
+                    }
+                  ],
+                  "ports": [
+                    {
+                      "direction": "input",
+                      "id": "$input"
+                    },
+                    {
+                      "direction": "output",
+                      "id": "$output"
+                    }
+                  ],
+                  "raw_region_node_count": 92,
+                  "source_module": "model.layers.1",
+                  "unresolved_region_nodes": 2
+                },
+                "id": "variant_1",
+                "indices": [
+                  1,
+                  3,
+                  5,
+                  8,
+                  10,
+                  12,
+                  14,
+                  17,
+                  19,
+                  21,
+                  23,
+                  26,
+                  28,
+                  30,
+                  32,
+                  34,
+                  37,
+                  39,
+                  41,
+                  43,
+                  45,
+                  48,
+                  50,
+                  52,
+                  54,
+                  56,
+                  59,
+                  61,
+                  63,
+                  65,
+                  67,
+                  70,
+                  72,
+                  74,
+                  76,
+                  79,
+                  81,
+                  83,
+                  85,
+                  87
+                ],
+                "label": "Sparse MoE",
+                "module_type": "NemotronHBlock",
+                "representative_module": "model.layers.1"
+              },
+              {
+                "graph": {
+                  "edges": [
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__mixer",
+                      "source": "$input",
+                      "target": "mixer"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__norm",
+                      "source": "$input",
+                      "target": "norm"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__residual_1",
+                      "source": "$input",
+                      "target": "residual_1"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "mixer__residual_1",
+                      "source": "mixer",
+                      "target": "residual_1"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "norm__mixer",
+                      "source": "norm",
+                      "target": "mixer"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "residual_1__$output",
+                      "source": "residual_1",
+                      "target": "$output"
+                    }
+                  ],
+                  "id": "model.layers.7",
+                  "nodes": [
+                    {
+                      "attributes": {
+                        "formula": "Y = X · rsqrt(mean(X²) + ε) · γ",
+                        "subtract_mean": false
+                      },
+                      "detail_graph_ref": "model.layers.7.norm::detail",
+                      "id": "norm",
+                      "kind": "normalization",
+                      "label": "RMSNorm",
+                      "module_refs": [
+                        "model.layers.7.norm"
+                      ],
+                      "module_type": "NemotronHRMSNorm",
+                      "op_summary": {
+                        "_assert_tensor_metadata": 2,
+                        "add": 1,
+                        "mean": 1,
+                        "mul": 2,
+                        "pow": 1,
+                        "rsqrt": 1,
+                        "to": 2
+                      },
+                      "order": 0,
+                      "parameter_count": 4096,
+                      "parameters": [
+                        {
+                          "dtype": "bfloat16",
+                          "name": "weight",
+                          "numel": 4096,
+                          "requires_grad": true,
+                          "shape": [
+                            4096
+                          ]
+                        }
+                      ],
+                      "source_evidence": [
+                        "modeling_nemotron_h.py:586 in forward · hidden_states = hidden_states.to(torch.float32)",
+                        "modeling_nemotron_h.py:587 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)",
+                        "modeling_nemotron_h.py:588 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+                        "modeling_nemotron_h.py:589 in forward · return self.weight * hidden_states.to(input_dtype)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 1",
+                        "1 × 3 × 4096"
+                      ]
+                    },
+                    {
+                      "detail_graph_ref": "model.layers.7.mixer::detail",
+                      "id": "mixer",
+                      "kind": "attention",
+                      "label": "Attention",
+                      "module_refs": [
+                        "model.layers.7.mixer"
+                      ],
+                      "module_type": "NemotronHAttention",
+                      "op_summary": {
+                        "contiguous": 1,
+                        "expand": 2,
+                        "linear": 4,
+                        "reshape": 3,
+                        "scaled_dot_product_attention": 1,
+                        "transpose": 4,
+                        "unsqueeze": 2,
+                        "view": 3
+                      },
+                      "order": 1,
+                      "parameter_count": 35651584,
+                      "source_evidence": [
+                        "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)",
+                        "modeling_nemotron_h.py:854 in forward · query_states = self.q_proj(hidden_states).view(hidden_shape).transpose(1, 2)",
+                        "modeling_nemotron_h.py:855 in forward · key_states = self.k_proj(hidden_states).view(hidden_shape).transpose(1, 2)",
+                        "modeling_nemotron_h.py:856 in forward · value_states = self.v_proj(hidden_states).view(hidden_shape).transpose(1, 2)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 2 × 1 × 3 × 128",
+                        "1 × 2 × 16 × 3 × 128",
+                        "1 × 2 × 3 × 128",
+                        "1 × 3 × 2 × 128",
+                        "1 × 3 × 256",
+                        "1 × 3 × 32 × 128",
+                        "1 × 3 × 4096",
+                        "1 × 32 × 3 × 128"
+                      ]
+                    },
+                    {
+                      "id": "residual_1",
+                      "kind": "residual",
+                      "label": "Residual Add",
+                      "op_summary": {
+                        "add": 1
+                      },
+                      "order": 2,
+                      "parameter_count": 0,
+                      "source_evidence": [
+                        "modeling_nemotron_h.py:940 in forward · hidden_states = residual + hidden_states"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 4096"
+                      ]
+                    }
+                  ],
+                  "ports": [
+                    {
+                      "direction": "input",
+                      "id": "$input"
+                    },
+                    {
+                      "direction": "output",
+                      "id": "$output"
+                    }
+                  ],
+                  "raw_region_node_count": 33,
+                  "source_module": "model.layers.7",
+                  "unresolved_region_nodes": 2
+                },
+                "id": "variant_2",
+                "indices": [
+                  7,
+                  16,
+                  25,
+                  36,
+                  47,
+                  58,
+                  69,
+                  78
+                ],
+                "label": "Attention",
+                "module_type": "NemotronHBlock",
+                "representative_module": "model.layers.7"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "checks": {
+          "all_main_edges_have_evidence": true,
+          "deterministic_reduction": true,
+          "exact_layer_plan": true,
+          "main_nodes_present": true,
+          "main_source_to_sink_reachable": true,
+          "variant_residuals_present": true,
+          "variant_source_to_sink_reachable": true
+        },
+        "passed": true
+      }
+    }
+  },
+  "model": {
+    "config_class": "NemotronHConfig",
+    "input_modalities": [
+      "text"
+    ],
+    "model_class": "NemotronHForCausalLM",
+    "model_type": "nemotron_h",
+    "module_count": 862,
+    "parameter_count": 120668687360
+  }
+}

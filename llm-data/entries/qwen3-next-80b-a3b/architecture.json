@@ -1,0 +1,4555 @@
+{
+  "$schema": "mindlyte-llm-arch-spec/3",
+  "definitions": {
+    "model.layers.0.input_layernorm::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_pow",
+          "source": "$input",
+          "target": "op_pow"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_mul",
+          "source": "op_add",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_rsqrt",
+          "source": "op_add",
+          "target": "op_rsqrt"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mean__op_add",
+          "source": "op_mean",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__$output",
+          "source": "op_mul",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_pow__op_mean",
+          "source": "op_pow",
+          "target": "op_mean"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rsqrt__op_mul",
+          "source": "op_rsqrt",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.0.input_layernorm::detail",
+      "nodes": [
+        {
+          "id": "op_pow",
+          "kind": "elementwise",
+          "label": "Power",
+          "module_refs": [
+            "model.layers.0.input_layernorm"
+          ],
+          "op_summary": {
+            "pow": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        },
+        {
+          "id": "op_mean",
+          "kind": "reduction",
+          "label": "Mean",
+          "module_refs": [
+            "model.layers.0.input_layernorm"
+          ],
+          "op_summary": {
+            "mean": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.0.input_layernorm"
+          ],
+          "op_summary": {
+            "add": 2
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+            "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1",
+            "2048"
+          ]
+        },
+        {
+          "id": "op_rsqrt",
+          "kind": "normalization",
+          "label": "Reciprocal Square Root",
+          "module_refs": [
+            "model.layers.0.input_layernorm"
+          ],
+          "op_summary": {
+            "rsqrt": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.0.input_layernorm"
+          ],
+          "op_summary": {
+            "mul": 2
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+            "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 12,
+      "source_module": "model.layers.0.input_layernorm",
+      "unresolved_region_nodes": 5
+    },
+    "model.layers.0.linear_attn.norm::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_pow",
+          "source": "$input",
+          "target": "op_pow"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_silu",
+          "source": "$input",
+          "target": "op_silu"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_rsqrt",
+          "source": "op_add",
+          "target": "op_rsqrt"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mean__op_add",
+          "source": "op_mean",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__$output",
+          "source": "op_mul",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_pow__op_mean",
+          "source": "op_pow",
+          "target": "op_mean"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rsqrt__op_mul",
+          "source": "op_rsqrt",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_silu__op_mul",
+          "source": "op_silu",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.0.linear_attn.norm::detail",
+      "nodes": [
+        {
+          "id": "op_pow",
+          "kind": "elementwise",
+          "label": "Power",
+          "module_refs": [
+            "model.layers.0.linear_attn.norm"
+          ],
+          "op_summary": {
+            "pow": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:68 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "96 × 128"
+          ]
+        },
+        {
+          "id": "op_silu",
+          "kind": "activation",
+          "label": "SiLU Activation",
+          "module_refs": [
+            "model.layers.0.linear_attn.norm"
+          ],
+          "op_summary": {
+            "silu": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "activations.py:103 in forward · return nn.functional.silu(input)"
+          ],
+          "tensor_shapes": [
+            "96 × 128"
+          ]
+        },
+        {
+          "id": "op_mean",
+          "kind": "reduction",
+          "label": "Mean",
+          "module_refs": [
+            "model.layers.0.linear_attn.norm"
+          ],
+          "op_summary": {
+            "mean": 1
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:68 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)"
+          ],
+          "tensor_shapes": [
+            "96 × 1"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.0.linear_attn.norm"
+          ],
+          "op_summary": {
+            "add": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:70 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "96 × 1"
+          ]
+        },
+        {
+          "id": "op_rsqrt",
+          "kind": "normalization",
+          "label": "Reciprocal Square Root",
+          "module_refs": [
+            "model.layers.0.linear_attn.norm"
+          ],
+          "op_summary": {
+            "rsqrt": 1
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:70 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "96 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.0.linear_attn.norm"
+          ],
+          "op_summary": {
+            "mul": 3
+          },
+          "order": 5,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:70 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)",
+            "modeling_qwen3_next.py:71 in forward · hidden_states = self.weight * hidden_states.to(input_dtype)",
+            "modeling_qwen3_next.py:72 in forward · hidden_states = hidden_states * ACT2FN[self.activation](gate.to(torch.float32))"
+          ],
+          "tensor_shapes": [
+            "96 × 128"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 16,
+      "source_module": "model.layers.0.linear_attn.norm",
+      "unresolved_region_nodes": 8
+    },
+    "model.layers.0.linear_attn::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "in_proj_ba__op_add",
+          "source": "in_proj_ba",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "in_proj_ba__op_sigmoid",
+          "source": "in_proj_ba",
+          "target": "op_sigmoid"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "in_proj_qkvz__norm",
+          "source": "in_proj_qkvz",
+          "target": "norm"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "in_proj_qkvz__op_conv1d",
+          "source": "in_proj_qkvz",
+          "target": "op_conv1d"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "norm__out_proj",
+          "source": "norm",
+          "target": "out_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_matmul",
+          "source": "op_add",
+          "target": "op_matmul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_mul",
+          "source": "op_add",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_rsqrt",
+          "source": "op_add",
+          "target": "op_rsqrt"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_conv1d__op_silu",
+          "source": "op_conv1d",
+          "target": "op_silu"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_cumsum__op_mul",
+          "source": "op_cumsum",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_cumsum__op_sub",
+          "source": "op_cumsum",
+          "target": "op_sub"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_matmul__norm",
+          "source": "op_matmul",
+          "target": "norm"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_matmul__op_add",
+          "source": "op_matmul",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_matmul__op_mul",
+          "source": "op_matmul",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_matmul__op_sub",
+          "source": "op_matmul",
+          "target": "op_sub"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__in_proj_ba",
+          "source": "op_mul",
+          "target": "in_proj_ba"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__in_proj_qkvz",
+          "source": "op_mul",
+          "target": "in_proj_qkvz"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__op_add",
+          "source": "op_mul",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__op_cumsum",
+          "source": "op_mul",
+          "target": "op_cumsum"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__op_matmul",
+          "source": "op_mul",
+          "target": "op_matmul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__op_sum",
+          "source": "op_mul",
+          "target": "op_sum"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rsqrt__op_mul",
+          "source": "op_rsqrt",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_sigmoid__op_mul",
+          "source": "op_sigmoid",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_silu__op_mul",
+          "source": "op_silu",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_sub__op_matmul",
+          "source": "op_sub",
+          "target": "op_matmul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_sub__op_mul",
+          "source": "op_sub",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_sum__op_add",
+          "source": "op_sum",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "out_proj__$output",
+          "source": "out_proj",
+          "target": "$output"
+        }
+      ],
+      "id": "model.layers.0.linear_attn::detail",
+      "nodes": [
+        {
+          "id": "in_proj_ba",
+          "kind": "projection",
+          "label": "In Proj Ba",
+          "module_refs": [
+            "model.layers.0.linear_attn.in_proj_ba"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 0,
+          "parameter_count": 131072,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 131072,
+              "requires_grad": true,
+              "shape": [
+                64,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 64"
+          ]
+        },
+        {
+          "id": "in_proj_qkvz",
+          "kind": "projection",
+          "label": "In Proj Qkvz",
+          "module_refs": [
+            "model.layers.0.linear_attn.in_proj_qkvz"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 1,
+          "parameter_count": 25165824,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 25165824,
+              "requires_grad": true,
+              "shape": [
+                12288,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 12288"
+          ]
+        },
+        {
+          "attributes": {
+            "formula": "Y = X · rsqrt(mean(X²) + ε) · γ",
+            "subtract_mean": false
+          },
+          "detail_graph_ref": "model.layers.0.linear_attn.norm::detail",
+          "id": "norm",
+          "kind": "normalization",
+          "label": "Norm",
+          "module_refs": [
+            "model.layers.0.linear_attn.norm"
+          ],
+          "module_type": "Qwen3NextRMSNormGated",
+          "op_summary": {
+            "_assert_tensor_metadata": 4,
+            "add": 1,
+            "mean": 1,
+            "mul": 3,
+            "pow": 1,
+            "rsqrt": 1,
+            "silu": 1,
+            "to": 4
+          },
+          "order": 2,
+          "parameter_count": 128,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 128,
+              "requires_grad": true,
+              "shape": [
+                128
+              ]
+            }
+          ],
+          "source_evidence": [
+            "activations.py:103 in forward · return nn.functional.silu(input)",
+            "modeling_qwen3_next.py:67 in forward · hidden_states = hidden_states.to(torch.float32)",
+            "modeling_qwen3_next.py:68 in forward · variance = hidden_states.pow(2).mean(-1, keepdim=True)",
+            "modeling_qwen3_next.py:70 in forward · hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)"
+          ],
+          "tensor_shapes": [
+            "96 × 1",
+            "96 × 128"
+          ]
+        },
+        {
+          "id": "out_proj",
+          "kind": "projection",
+          "label": "Output Projection",
+          "module_refs": [
+            "model.layers.0.linear_attn.out_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 3,
+          "parameter_count": 8388608,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 8388608,
+              "requires_grad": true,
+              "shape": [
+                2048,
+                4096
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.0.linear_attn"
+          ],
+          "op_summary": {
+            "mul": 78
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:595 in forward · hidden_states = apply_mask_to_padding_states(hidden_states, attention_mask)",
+            "modeling_qwen3_next.py:653 in forward · g = -self.A_log.float().exp() * F.softplus(a.float() + self.dt_bias)",
+            "modeling_qwen3_next.py:673 in forward · core_attn_out, last_recurrent_state = torch_chunk_gated_delta_rule("
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048",
+            "1 × 3 × 32",
+            "1 × 3 × 32 × 128",
+            "1 × 32 × 1 × 1 × 1",
+            "1 × 32 × 1 × 10 × 10",
+            "1 × 32 × 1 × 11 × 11",
+            "1 × 32 × 1 × 12 × 12",
+            "1 × 32 × 1 × 13 × 13",
+            "1 × 32 × 1 × 14 × 14",
+            "1 × 32 × 1 × 15 × 15",
+            "1 × 32 × 1 × 16 × 16",
+            "1 × 32 × 1 × 17 × 17"
+          ]
+        },
+        {
+          "id": "op_conv1d",
+          "kind": "convolution",
+          "label": "1D Convolution",
+          "module_refs": [
+            "model.layers.0.linear_attn"
+          ],
+          "op_summary": {
+            "conv1d": 1
+          },
+          "order": 5,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:625 in forward · mixed_qkv = causal_conv1d_fn("
+          ],
+          "tensor_shapes": [
+            "1 × 8192 × 6"
+          ]
+        },
+        {
+          "id": "op_silu",
+          "kind": "activation",
+          "label": "SiLU Activation",
+          "module_refs": [
+            "model.layers.0.linear_attn"
+          ],
+          "op_summary": {
+            "silu": 1
+          },
+          "order": 6,
+          "parameter_count": 0,
+          "source_evidence": [
+            "activations.py:103 in forward · return nn.functional.silu(input)"
+          ],
+          "tensor_shapes": [
+            "1 × 8192 × 3"
+          ]
+        },
+        {
+          "id": "op_sigmoid",
+          "kind": "activation",
+          "label": "Sigmoid",
+          "module_refs": [
+            "model.layers.0.linear_attn"
+          ],
+          "op_summary": {
+            "sigmoid": 1
+          },
+          "order": 7,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:651 in forward · beta = b.sigmoid()"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 32"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.0.linear_attn"
+          ],
+          "op_summary": {
+            "add": 69
+          },
+          "order": 8,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:653 in forward · g = -self.A_log.float().exp() * F.softplus(a.float() + self.dt_bias)",
+            "modeling_qwen3_next.py:673 in forward · core_attn_out, last_recurrent_state = torch_chunk_gated_delta_rule("
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 32",
+            "1 × 3 × 32 × 1",
+            "1 × 32 × 1 × 1",
+            "1 × 32 × 1 × 10",
+            "1 × 32 × 1 × 11",
+            "1 × 32 × 1 × 12",
+            "1 × 32 × 1 × 13",
+            "1 × 32 × 1 × 14",
+            "1 × 32 × 1 × 15",
+            "1 × 32 × 1 × 16",
+            "1 × 32 × 1 × 17",
+            "1 × 32 × 1 × 18"
+          ]
+        },
+        {
+          "id": "op_sum",
+          "kind": "reduction",
+          "label": "Sum",
+          "module_refs": [
+            "model.layers.0.linear_attn"
+          ],
+          "op_summary": {
+            "sum": 65
+          },
+          "order": 9,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:673 in forward · core_attn_out, last_recurrent_state = torch_chunk_gated_delta_rule("
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 32 × 1",
+            "1 × 32 × 1 × 1",
+            "1 × 32 × 1 × 10",
+            "1 × 32 × 1 × 11",
+            "1 × 32 × 1 × 12",
+            "1 × 32 × 1 × 13",
+            "1 × 32 × 1 × 14",
+            "1 × 32 × 1 × 15",
+            "1 × 32 × 1 × 16",
+            "1 × 32 × 1 × 17",
+            "1 × 32 × 1 × 18",
+            "1 × 32 × 1 × 19"
+          ]
+        },
+        {
+          "id": "op_rsqrt",
+          "kind": "normalization",
+          "label": "Reciprocal Square Root",
+          "module_refs": [
+            "model.layers.0.linear_attn"
+          ],
+          "op_summary": {
+            "rsqrt": 2
+          },
+          "order": 10,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:673 in forward · core_attn_out, last_recurrent_state = torch_chunk_gated_delta_rule("
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 32 × 1"
+          ]
+        },
+        {
+          "id": "op_cumsum",
+          "kind": "reduction",
+          "label": "Cumulative Sum",
+          "module_refs": [
+            "model.layers.0.linear_attn"
+          ],
+          "op_summary": {
+            "cumsum": 1
+          },
+          "order": 11,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:673 in forward · core_attn_out, last_recurrent_state = torch_chunk_gated_delta_rule("
+          ],
+          "tensor_shapes": [
+            "1 × 32 × 1 × 64"
+          ]
+        },
+        {
+          "id": "op_sub",
+          "kind": "elementwise",
+          "label": "Subtract",
+          "module_refs": [
+            "model.layers.0.linear_attn"
+          ],
+          "op_summary": {
+            "sub": 3
+          },
+          "order": 12,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:673 in forward · core_attn_out, last_recurrent_state = torch_chunk_gated_delta_rule("
+          ],
+          "tensor_shapes": [
+            "1 × 32 × 1 × 64 × 64",
+            "1 × 32 × 64",
+            "1 × 32 × 64 × 128"
+          ]
+        },
+        {
+          "id": "op_matmul",
+          "kind": "matmul",
+          "label": "Matrix Multiply",
+          "module_refs": [
+            "model.layers.0.linear_attn"
+          ],
+          "op_summary": {
+            "matmul": 8
+          },
+          "order": 13,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:673 in forward · core_attn_out, last_recurrent_state = torch_chunk_gated_delta_rule("
+          ],
+          "tensor_shapes": [
+            "1 × 32 × 1 × 64 × 128",
+            "1 × 32 × 1 × 64 × 64",
+            "1 × 32 × 128 × 128",
+            "1 × 32 × 64 × 128",
+            "1 × 32 × 64 × 64"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 1009,
+      "source_module": "model.layers.0.linear_attn",
+      "unresolved_region_nodes": 761
+    },
+    "model.layers.0.mlp.experts::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__act_fn",
+          "source": "$input",
+          "target": "act_fn"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_cumsum",
+          "source": "$input",
+          "target": "op_cumsum"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_index",
+          "source": "$input",
+          "target": "op_index"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "act_fn__op_mul",
+          "source": "act_fn",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_cumsum__act_fn",
+          "source": "op_cumsum",
+          "target": "act_fn"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_cumsum__op_mul",
+          "source": "op_cumsum",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_index__act_fn",
+          "source": "op_index",
+          "target": "act_fn"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_index__op_mul",
+          "source": "op_index",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_index__op_sum",
+          "source": "op_index",
+          "target": "op_sum"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__op_index",
+          "source": "op_mul",
+          "target": "op_index"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_sum__$output",
+          "source": "op_sum",
+          "target": "$output"
+        }
+      ],
+      "id": "model.layers.0.mlp.experts::detail",
+      "nodes": [
+        {
+          "id": "op_cumsum",
+          "kind": "reduction",
+          "label": "Cumulative Sum",
+          "module_refs": [
+            "model.layers.0.mlp.experts"
+          ],
+          "op_summary": {
+            "cumsum": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "moe.py:570 in forward · return experts_forward(self, *args, **kwargs)"
+          ],
+          "tensor_shapes": [
+            "512"
+          ]
+        },
+        {
+          "id": "act_fn",
+          "kind": "activation",
+          "label": "Act Fn",
+          "module_refs": [
+            "model.layers.0.mlp.experts.act_fn"
+          ],
+          "module_type": "SiLUActivation",
+          "op_summary": {
+            "silu": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "activations.py:103 in forward · return nn.functional.silu(input)"
+          ],
+          "tensor_shapes": [
+            "30 × 512"
+          ]
+        },
+        {
+          "id": "op_index",
+          "kind": "routing",
+          "label": "Index / Gather",
+          "module_refs": [
+            "model.layers.0.mlp.experts"
+          ],
+          "op_summary": {
+            "index": 3
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "moe.py:570 in forward · return experts_forward(self, *args, **kwargs)"
+          ],
+          "tensor_shapes": [
+            "30",
+            "30 × 2048"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.0.mlp.experts"
+          ],
+          "op_summary": {
+            "mul": 2
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "moe.py:570 in forward · return experts_forward(self, *args, **kwargs)"
+          ],
+          "tensor_shapes": [
+            "30 × 2048",
+            "30 × 512"
+          ]
+        },
+        {
+          "id": "op_sum",
+          "kind": "reduction",
+          "label": "Sum",
+          "module_refs": [
+            "model.layers.0.mlp.experts"
+          ],
+          "op_summary": {
+            "sum": 1
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "moe.py:570 in forward · return experts_forward(self, *args, **kwargs)"
+          ],
+          "tensor_shapes": [
+            "3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 40,
+      "source_module": "model.layers.0.mlp.experts",
+      "unresolved_region_nodes": 32
+    },
+    "model.layers.0.mlp.shared_expert::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__gate_proj",
+          "source": "$input",
+          "target": "gate_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__up_proj",
+          "source": "$input",
+          "target": "up_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "act_fn__op_mul",
+          "source": "act_fn",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "down_proj__$output",
+          "source": "down_proj",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "gate_proj__act_fn",
+          "source": "gate_proj",
+          "target": "act_fn"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__down_proj",
+          "source": "op_mul",
+          "target": "down_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "up_proj__op_mul",
+          "source": "up_proj",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.0.mlp.shared_expert::detail",
+      "nodes": [
+        {
+          "id": "gate_proj",
+          "kind": "projection",
+          "label": "Gate Projection",
+          "module_refs": [
+            "model.layers.0.mlp.shared_expert.gate_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 0,
+          "parameter_count": 1048576,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 1048576,
+              "requires_grad": true,
+              "shape": [
+                512,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "3 × 512"
+          ]
+        },
+        {
+          "id": "up_proj",
+          "kind": "projection",
+          "label": "Up Projection",
+          "module_refs": [
+            "model.layers.0.mlp.shared_expert.up_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 1,
+          "parameter_count": 1048576,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 1048576,
+              "requires_grad": true,
+              "shape": [
+                512,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "3 × 512"
+          ]
+        },
+        {
+          "id": "act_fn",
+          "kind": "activation",
+          "label": "Act Fn",
+          "module_refs": [
+            "model.layers.0.mlp.shared_expert.act_fn"
+          ],
+          "module_type": "SiLUActivation",
+          "op_summary": {
+            "silu": 1
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "activations.py:103 in forward · return nn.functional.silu(input)"
+          ],
+          "tensor_shapes": [
+            "3 × 512"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.0.mlp.shared_expert"
+          ],
+          "op_summary": {
+            "mul": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:714 in forward · down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))"
+          ],
+          "tensor_shapes": [
+            "3 × 512"
+          ]
+        },
+        {
+          "id": "down_proj",
+          "kind": "projection",
+          "label": "Down Projection",
+          "module_refs": [
+            "model.layers.0.mlp.shared_expert.down_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 4,
+          "parameter_count": 1048576,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 1048576,
+              "requires_grad": true,
+              "shape": [
+                2048,
+                512
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 5,
+      "source_module": "model.layers.0.mlp.shared_expert",
+      "unresolved_region_nodes": 0
+    },
+    "model.layers.0.mlp::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__experts",
+          "source": "$input",
+          "target": "experts"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__gate",
+          "source": "$input",
+          "target": "gate"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__shared_expert",
+          "source": "$input",
+          "target": "shared_expert"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__shared_expert_gate",
+          "source": "$input",
+          "target": "shared_expert_gate"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "experts__op_add",
+          "source": "experts",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "gate__experts",
+          "source": "gate",
+          "target": "experts"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__$output",
+          "source": "op_add",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__op_add",
+          "source": "op_mul",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_sigmoid__op_mul",
+          "source": "op_sigmoid",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "shared_expert__op_mul",
+          "source": "shared_expert",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "shared_expert_gate__op_sigmoid",
+          "source": "shared_expert_gate",
+          "target": "op_sigmoid"
+        }
+      ],
+      "id": "model.layers.0.mlp::detail",
+      "nodes": [
+        {
+          "id": "gate",
+          "kind": "module",
+          "label": "Router / Gate",
+          "module_refs": [
+            "model.layers.0.mlp.gate"
+          ],
+          "module_type": "Qwen3NextTopKRouter",
+          "op_summary": {
+            "<built-in function getitem>": 2,
+            "_assert_tensor_metadata": 1,
+            "div_": 1,
+            "linear": 1,
+            "reshape": 1,
+            "softmax": 1,
+            "sum": 1,
+            "to": 1,
+            "topk": 1
+          },
+          "order": 0,
+          "parameter_count": 1048576,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 1048576,
+              "requires_grad": true,
+              "shape": [
+                512,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "modeling_qwen3_next.py:768 in forward · hidden_states = hidden_states.reshape(-1, self.hidden_dim)",
+            "modeling_qwen3_next.py:769 in forward · router_logits = F.linear(hidden_states, self.weight)  # (seq_len, num_experts)",
+            "modeling_qwen3_next.py:770 in forward · router_probs = torch.nn.functional.softmax(router_logits, dtype=torch.float, dim=-1)",
+            "modeling_qwen3_next.py:771 in forward · router_top_value, router_indices = torch.topk(router_probs, self.top_k, dim=-1)  # (seq_len, top_k)"
+          ],
+          "tensor_shapes": [
+            "3 × 1",
+            "3 × 10",
+            "3 × 2048",
+            "3 × 512"
+          ]
+        },
+        {
+          "detail_graph_ref": "model.layers.0.mlp.shared_expert::detail",
+          "id": "shared_expert",
+          "kind": "moe",
+          "label": "Shared Expert",
+          "module_refs": [
+            "model.layers.0.mlp.shared_expert"
+          ],
+          "module_type": "Qwen3NextMLP",
+          "op_summary": {
+            "linear": 3,
+            "mul": 1,
+            "silu": 1
+          },
+          "order": 1,
+          "parameter_count": 3145728,
+          "source_evidence": [
+            "activations.py:103 in forward · return nn.functional.silu(input)",
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)",
+            "modeling_qwen3_next.py:714 in forward · down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))"
+          ],
+          "tensor_shapes": [
+            "3 × 2048",
+            "3 × 512"
+          ]
+        },
+        {
+          "id": "shared_expert_gate",
+          "kind": "moe",
+          "label": "Shared Expert Gate",
+          "module_refs": [
+            "model.layers.0.mlp.shared_expert_gate"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 2,
+          "parameter_count": 2048,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 2048,
+              "requires_grad": true,
+              "shape": [
+                1,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "3 × 1"
+          ]
+        },
+        {
+          "detail_graph_ref": "model.layers.0.mlp.experts::detail",
+          "id": "experts",
+          "kind": "moe",
+          "label": "Experts",
+          "module_refs": [
+            "model.layers.0.mlp.experts"
+          ],
+          "module_type": "Qwen3NextExperts",
+          "op_summary": {
+            "<built-in function getitem>": 4,
+            "_assert_tensor_metadata": 4,
+            "_grouped_mm": 2,
+            "floor_divide": 1,
+            "index": 3,
+            "masked_fill_": 2,
+            "mul": 2,
+            "reshape": 2,
+            "sort": 1,
+            "to": 4,
+            "transpose": 2,
+            "unsqueeze": 2
+          },
+          "order": 3,
+          "parameter_count": 1610612736,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "gate_up_proj",
+              "numel": 1073741824,
+              "requires_grad": true,
+              "shape": [
+                512,
+                1024,
+                2048
+              ]
+            },
+            {
+              "dtype": "bfloat16",
+              "name": "down_proj",
+              "numel": 536870912,
+              "requires_grad": true,
+              "shape": [
+                512,
+                2048,
+                512
+              ]
+            }
+          ],
+          "source_evidence": [
+            "activations.py:103 in forward · return nn.functional.silu(input)",
+            "moe.py:570 in forward · return experts_forward(self, *args, **kwargs)"
+          ],
+          "tensor_shapes": [
+            "3 × 10 × 2048",
+            "3 × 2048",
+            "30",
+            "30 × 1",
+            "30 × 1024",
+            "30 × 2048",
+            "30 × 512",
+            "512",
+            "512 × 2048 × 1024",
+            "512 × 512 × 2048"
+          ]
+        },
+        {
+          "id": "op_sigmoid",
+          "kind": "activation",
+          "label": "Sigmoid",
+          "module_refs": [
+            "model.layers.0.mlp"
+          ],
+          "op_summary": {
+            "sigmoid": 1
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:794 in forward · shared_expert_output = F.sigmoid(self.shared_expert_gate(hidden_states_reshaped)) * shared_expert_output"
+          ],
+          "tensor_shapes": [
+            "3 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.0.mlp"
+          ],
+          "op_summary": {
+            "mul": 1
+          },
+          "order": 5,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:794 in forward · shared_expert_output = F.sigmoid(self.shared_expert_gate(hidden_states_reshaped)) * shared_expert_output"
+          ],
+          "tensor_shapes": [
+            "3 × 2048"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.0.mlp"
+          ],
+          "op_summary": {
+            "add": 1
+          },
+          "order": 6,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:796 in forward · expert_output = expert_output + shared_expert_output"
+          ],
+          "tensor_shapes": [
+            "3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 61,
+      "source_module": "model.layers.0.mlp",
+      "unresolved_region_nodes": 2
+    },
+    "model.layers.0.post_attention_layernorm::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_pow",
+          "source": "$input",
+          "target": "op_pow"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_mul",
+          "source": "op_add",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_rsqrt",
+          "source": "op_add",
+          "target": "op_rsqrt"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mean__op_add",
+          "source": "op_mean",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__$output",
+          "source": "op_mul",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_pow__op_mean",
+          "source": "op_pow",
+          "target": "op_mean"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rsqrt__op_mul",
+          "source": "op_rsqrt",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.0.post_attention_layernorm::detail",
+      "nodes": [
+        {
+          "id": "op_pow",
+          "kind": "elementwise",
+          "label": "Power",
+          "module_refs": [
+            "model.layers.0.post_attention_layernorm"
+          ],
+          "op_summary": {
+            "pow": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        },
+        {
+          "id": "op_mean",
+          "kind": "reduction",
+          "label": "Mean",
+          "module_refs": [
+            "model.layers.0.post_attention_layernorm"
+          ],
+          "op_summary": {
+            "mean": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.0.post_attention_layernorm"
+          ],
+          "op_summary": {
+            "add": 2
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+            "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1",
+            "2048"
+          ]
+        },
+        {
+          "id": "op_rsqrt",
+          "kind": "normalization",
+          "label": "Reciprocal Square Root",
+          "module_refs": [
+            "model.layers.0.post_attention_layernorm"
+          ],
+          "op_summary": {
+            "rsqrt": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.0.post_attention_layernorm"
+          ],
+          "op_summary": {
+            "mul": 2
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+            "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 12,
+      "source_module": "model.layers.0.post_attention_layernorm",
+      "unresolved_region_nodes": 5
+    },
+    "model.layers.3.input_layernorm::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_pow",
+          "source": "$input",
+          "target": "op_pow"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_mul",
+          "source": "op_add",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_rsqrt",
+          "source": "op_add",
+          "target": "op_rsqrt"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mean__op_add",
+          "source": "op_mean",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__$output",
+          "source": "op_mul",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_pow__op_mean",
+          "source": "op_pow",
+          "target": "op_mean"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rsqrt__op_mul",
+          "source": "op_rsqrt",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.3.input_layernorm::detail",
+      "nodes": [
+        {
+          "id": "op_pow",
+          "kind": "elementwise",
+          "label": "Power",
+          "module_refs": [
+            "model.layers.3.input_layernorm"
+          ],
+          "op_summary": {
+            "pow": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        },
+        {
+          "id": "op_mean",
+          "kind": "reduction",
+          "label": "Mean",
+          "module_refs": [
+            "model.layers.3.input_layernorm"
+          ],
+          "op_summary": {
+            "mean": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.3.input_layernorm"
+          ],
+          "op_summary": {
+            "add": 2
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+            "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1",
+            "2048"
+          ]
+        },
+        {
+          "id": "op_rsqrt",
+          "kind": "normalization",
+          "label": "Reciprocal Square Root",
+          "module_refs": [
+            "model.layers.3.input_layernorm"
+          ],
+          "op_summary": {
+            "rsqrt": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.3.input_layernorm"
+          ],
+          "op_summary": {
+            "mul": 2
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+            "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 12,
+      "source_module": "model.layers.3.input_layernorm",
+      "unresolved_region_nodes": 5
+    },
+    "model.layers.3.mlp.experts::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__act_fn",
+          "source": "$input",
+          "target": "act_fn"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_cumsum",
+          "source": "$input",
+          "target": "op_cumsum"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_index",
+          "source": "$input",
+          "target": "op_index"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "act_fn__op_mul",
+          "source": "act_fn",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_cumsum__act_fn",
+          "source": "op_cumsum",
+          "target": "act_fn"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_cumsum__op_mul",
+          "source": "op_cumsum",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_index__act_fn",
+          "source": "op_index",
+          "target": "act_fn"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_index__op_mul",
+          "source": "op_index",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_index__op_sum",
+          "source": "op_index",
+          "target": "op_sum"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__op_index",
+          "source": "op_mul",
+          "target": "op_index"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_sum__$output",
+          "source": "op_sum",
+          "target": "$output"
+        }
+      ],
+      "id": "model.layers.3.mlp.experts::detail",
+      "nodes": [
+        {
+          "id": "op_cumsum",
+          "kind": "reduction",
+          "label": "Cumulative Sum",
+          "module_refs": [
+            "model.layers.3.mlp.experts"
+          ],
+          "op_summary": {
+            "cumsum": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "moe.py:570 in forward · return experts_forward(self, *args, **kwargs)"
+          ],
+          "tensor_shapes": [
+            "512"
+          ]
+        },
+        {
+          "id": "act_fn",
+          "kind": "activation",
+          "label": "Act Fn",
+          "module_refs": [
+            "model.layers.3.mlp.experts.act_fn"
+          ],
+          "module_type": "SiLUActivation",
+          "op_summary": {
+            "silu": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "activations.py:103 in forward · return nn.functional.silu(input)"
+          ],
+          "tensor_shapes": [
+            "30 × 512"
+          ]
+        },
+        {
+          "id": "op_index",
+          "kind": "routing",
+          "label": "Index / Gather",
+          "module_refs": [
+            "model.layers.3.mlp.experts"
+          ],
+          "op_summary": {
+            "index": 3
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "moe.py:570 in forward · return experts_forward(self, *args, **kwargs)"
+          ],
+          "tensor_shapes": [
+            "30",
+            "30 × 2048"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.3.mlp.experts"
+          ],
+          "op_summary": {
+            "mul": 2
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "moe.py:570 in forward · return experts_forward(self, *args, **kwargs)"
+          ],
+          "tensor_shapes": [
+            "30 × 2048",
+            "30 × 512"
+          ]
+        },
+        {
+          "id": "op_sum",
+          "kind": "reduction",
+          "label": "Sum",
+          "module_refs": [
+            "model.layers.3.mlp.experts"
+          ],
+          "op_summary": {
+            "sum": 1
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "moe.py:570 in forward · return experts_forward(self, *args, **kwargs)"
+          ],
+          "tensor_shapes": [
+            "3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 40,
+      "source_module": "model.layers.3.mlp.experts",
+      "unresolved_region_nodes": 32
+    },
+    "model.layers.3.mlp.shared_expert::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__gate_proj",
+          "source": "$input",
+          "target": "gate_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__up_proj",
+          "source": "$input",
+          "target": "up_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "act_fn__op_mul",
+          "source": "act_fn",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "down_proj__$output",
+          "source": "down_proj",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "gate_proj__act_fn",
+          "source": "gate_proj",
+          "target": "act_fn"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__down_proj",
+          "source": "op_mul",
+          "target": "down_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "up_proj__op_mul",
+          "source": "up_proj",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.3.mlp.shared_expert::detail",
+      "nodes": [
+        {
+          "id": "gate_proj",
+          "kind": "projection",
+          "label": "Gate Projection",
+          "module_refs": [
+            "model.layers.3.mlp.shared_expert.gate_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 0,
+          "parameter_count": 1048576,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 1048576,
+              "requires_grad": true,
+              "shape": [
+                512,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "3 × 512"
+          ]
+        },
+        {
+          "id": "up_proj",
+          "kind": "projection",
+          "label": "Up Projection",
+          "module_refs": [
+            "model.layers.3.mlp.shared_expert.up_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 1,
+          "parameter_count": 1048576,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 1048576,
+              "requires_grad": true,
+              "shape": [
+                512,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "3 × 512"
+          ]
+        },
+        {
+          "id": "act_fn",
+          "kind": "activation",
+          "label": "Act Fn",
+          "module_refs": [
+            "model.layers.3.mlp.shared_expert.act_fn"
+          ],
+          "module_type": "SiLUActivation",
+          "op_summary": {
+            "silu": 1
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "activations.py:103 in forward · return nn.functional.silu(input)"
+          ],
+          "tensor_shapes": [
+            "3 × 512"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.3.mlp.shared_expert"
+          ],
+          "op_summary": {
+            "mul": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:714 in forward · down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))"
+          ],
+          "tensor_shapes": [
+            "3 × 512"
+          ]
+        },
+        {
+          "id": "down_proj",
+          "kind": "projection",
+          "label": "Down Projection",
+          "module_refs": [
+            "model.layers.3.mlp.shared_expert.down_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 4,
+          "parameter_count": 1048576,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 1048576,
+              "requires_grad": true,
+              "shape": [
+                2048,
+                512
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 5,
+      "source_module": "model.layers.3.mlp.shared_expert",
+      "unresolved_region_nodes": 0
+    },
+    "model.layers.3.mlp::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__experts",
+          "source": "$input",
+          "target": "experts"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__gate",
+          "source": "$input",
+          "target": "gate"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__shared_expert",
+          "source": "$input",
+          "target": "shared_expert"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__shared_expert_gate",
+          "source": "$input",
+          "target": "shared_expert_gate"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "experts__op_add",
+          "source": "experts",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "gate__experts",
+          "source": "gate",
+          "target": "experts"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__$output",
+          "source": "op_add",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__op_add",
+          "source": "op_mul",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_sigmoid__op_mul",
+          "source": "op_sigmoid",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "shared_expert__op_mul",
+          "source": "shared_expert",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "shared_expert_gate__op_sigmoid",
+          "source": "shared_expert_gate",
+          "target": "op_sigmoid"
+        }
+      ],
+      "id": "model.layers.3.mlp::detail",
+      "nodes": [
+        {
+          "id": "gate",
+          "kind": "module",
+          "label": "Router / Gate",
+          "module_refs": [
+            "model.layers.3.mlp.gate"
+          ],
+          "module_type": "Qwen3NextTopKRouter",
+          "op_summary": {
+            "<built-in function getitem>": 2,
+            "_assert_tensor_metadata": 1,
+            "div_": 1,
+            "linear": 1,
+            "reshape": 1,
+            "softmax": 1,
+            "sum": 1,
+            "to": 1,
+            "topk": 1
+          },
+          "order": 0,
+          "parameter_count": 1048576,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 1048576,
+              "requires_grad": true,
+              "shape": [
+                512,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "modeling_qwen3_next.py:768 in forward · hidden_states = hidden_states.reshape(-1, self.hidden_dim)",
+            "modeling_qwen3_next.py:769 in forward · router_logits = F.linear(hidden_states, self.weight)  # (seq_len, num_experts)",
+            "modeling_qwen3_next.py:770 in forward · router_probs = torch.nn.functional.softmax(router_logits, dtype=torch.float, dim=-1)",
+            "modeling_qwen3_next.py:771 in forward · router_top_value, router_indices = torch.topk(router_probs, self.top_k, dim=-1)  # (seq_len, top_k)"
+          ],
+          "tensor_shapes": [
+            "3 × 1",
+            "3 × 10",
+            "3 × 2048",
+            "3 × 512"
+          ]
+        },
+        {
+          "detail_graph_ref": "model.layers.3.mlp.shared_expert::detail",
+          "id": "shared_expert",
+          "kind": "moe",
+          "label": "Shared Expert",
+          "module_refs": [
+            "model.layers.3.mlp.shared_expert"
+          ],
+          "module_type": "Qwen3NextMLP",
+          "op_summary": {
+            "linear": 3,
+            "mul": 1,
+            "silu": 1
+          },
+          "order": 1,
+          "parameter_count": 3145728,
+          "source_evidence": [
+            "activations.py:103 in forward · return nn.functional.silu(input)",
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)",
+            "modeling_qwen3_next.py:714 in forward · down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))"
+          ],
+          "tensor_shapes": [
+            "3 × 2048",
+            "3 × 512"
+          ]
+        },
+        {
+          "id": "shared_expert_gate",
+          "kind": "moe",
+          "label": "Shared Expert Gate",
+          "module_refs": [
+            "model.layers.3.mlp.shared_expert_gate"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 2,
+          "parameter_count": 2048,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 2048,
+              "requires_grad": true,
+              "shape": [
+                1,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "3 × 1"
+          ]
+        },
+        {
+          "detail_graph_ref": "model.layers.3.mlp.experts::detail",
+          "id": "experts",
+          "kind": "moe",
+          "label": "Experts",
+          "module_refs": [
+            "model.layers.3.mlp.experts"
+          ],
+          "module_type": "Qwen3NextExperts",
+          "op_summary": {
+            "<built-in function getitem>": 4,
+            "_assert_tensor_metadata": 4,
+            "_grouped_mm": 2,
+            "floor_divide": 1,
+            "index": 3,
+            "masked_fill_": 2,
+            "mul": 2,
+            "reshape": 2,
+            "sort": 1,
+            "to": 4,
+            "transpose": 2,
+            "unsqueeze": 2
+          },
+          "order": 3,
+          "parameter_count": 1610612736,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "gate_up_proj",
+              "numel": 1073741824,
+              "requires_grad": true,
+              "shape": [
+                512,
+                1024,
+                2048
+              ]
+            },
+            {
+              "dtype": "bfloat16",
+              "name": "down_proj",
+              "numel": 536870912,
+              "requires_grad": true,
+              "shape": [
+                512,
+                2048,
+                512
+              ]
+            }
+          ],
+          "source_evidence": [
+            "activations.py:103 in forward · return nn.functional.silu(input)",
+            "moe.py:570 in forward · return experts_forward(self, *args, **kwargs)"
+          ],
+          "tensor_shapes": [
+            "3 × 10 × 2048",
+            "3 × 2048",
+            "30",
+            "30 × 1",
+            "30 × 1024",
+            "30 × 2048",
+            "30 × 512",
+            "512",
+            "512 × 2048 × 1024",
+            "512 × 512 × 2048"
+          ]
+        },
+        {
+          "id": "op_sigmoid",
+          "kind": "activation",
+          "label": "Sigmoid",
+          "module_refs": [
+            "model.layers.3.mlp"
+          ],
+          "op_summary": {
+            "sigmoid": 1
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:794 in forward · shared_expert_output = F.sigmoid(self.shared_expert_gate(hidden_states_reshaped)) * shared_expert_output"
+          ],
+          "tensor_shapes": [
+            "3 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.3.mlp"
+          ],
+          "op_summary": {
+            "mul": 1
+          },
+          "order": 5,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:794 in forward · shared_expert_output = F.sigmoid(self.shared_expert_gate(hidden_states_reshaped)) * shared_expert_output"
+          ],
+          "tensor_shapes": [
+            "3 × 2048"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.3.mlp"
+          ],
+          "op_summary": {
+            "add": 1
+          },
+          "order": 6,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:796 in forward · expert_output = expert_output + shared_expert_output"
+          ],
+          "tensor_shapes": [
+            "3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 61,
+      "source_module": "model.layers.3.mlp",
+      "unresolved_region_nodes": 2
+    },
+    "model.layers.3.post_attention_layernorm::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_pow",
+          "source": "$input",
+          "target": "op_pow"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_mul",
+          "source": "op_add",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_rsqrt",
+          "source": "op_add",
+          "target": "op_rsqrt"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mean__op_add",
+          "source": "op_mean",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__$output",
+          "source": "op_mul",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_pow__op_mean",
+          "source": "op_pow",
+          "target": "op_mean"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rsqrt__op_mul",
+          "source": "op_rsqrt",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.3.post_attention_layernorm::detail",
+      "nodes": [
+        {
+          "id": "op_pow",
+          "kind": "elementwise",
+          "label": "Power",
+          "module_refs": [
+            "model.layers.3.post_attention_layernorm"
+          ],
+          "op_summary": {
+            "pow": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        },
+        {
+          "id": "op_mean",
+          "kind": "reduction",
+          "label": "Mean",
+          "module_refs": [
+            "model.layers.3.post_attention_layernorm"
+          ],
+          "op_summary": {
+            "mean": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.3.post_attention_layernorm"
+          ],
+          "op_summary": {
+            "add": 2
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+            "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1",
+            "2048"
+          ]
+        },
+        {
+          "id": "op_rsqrt",
+          "kind": "normalization",
+          "label": "Reciprocal Square Root",
+          "module_refs": [
+            "model.layers.3.post_attention_layernorm"
+          ],
+          "op_summary": {
+            "rsqrt": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.3.post_attention_layernorm"
+          ],
+          "op_summary": {
+            "mul": 2
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+            "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 12,
+      "source_module": "model.layers.3.post_attention_layernorm",
+      "unresolved_region_nodes": 5
+    },
+    "model.layers.3.self_attn.k_norm::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_pow",
+          "source": "$input",
+          "target": "op_pow"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_mul",
+          "source": "op_add",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_rsqrt",
+          "source": "op_add",
+          "target": "op_rsqrt"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mean__op_add",
+          "source": "op_mean",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__$output",
+          "source": "op_mul",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_pow__op_mean",
+          "source": "op_pow",
+          "target": "op_mean"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rsqrt__op_mul",
+          "source": "op_rsqrt",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.3.self_attn.k_norm::detail",
+      "nodes": [
+        {
+          "id": "op_pow",
+          "kind": "elementwise",
+          "label": "Power",
+          "module_refs": [
+            "model.layers.3.self_attn.k_norm"
+          ],
+          "op_summary": {
+            "pow": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2 × 256"
+          ]
+        },
+        {
+          "id": "op_mean",
+          "kind": "reduction",
+          "label": "Mean",
+          "module_refs": [
+            "model.layers.3.self_attn.k_norm"
+          ],
+          "op_summary": {
+            "mean": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2 × 1"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.3.self_attn.k_norm"
+          ],
+          "op_summary": {
+            "add": 2
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+            "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2 × 1",
+            "256"
+          ]
+        },
+        {
+          "id": "op_rsqrt",
+          "kind": "normalization",
+          "label": "Reciprocal Square Root",
+          "module_refs": [
+            "model.layers.3.self_attn.k_norm"
+          ],
+          "op_summary": {
+            "rsqrt": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.3.self_attn.k_norm"
+          ],
+          "op_summary": {
+            "mul": 2
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+            "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2 × 256"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 12,
+      "source_module": "model.layers.3.self_attn.k_norm",
+      "unresolved_region_nodes": 5
+    },
+    "model.layers.3.self_attn.q_norm::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_mul",
+          "source": "$input",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_pow",
+          "source": "$input",
+          "target": "op_pow"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_mul",
+          "source": "op_add",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_add__op_rsqrt",
+          "source": "op_add",
+          "target": "op_rsqrt"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mean__op_add",
+          "source": "op_mean",
+          "target": "op_add"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__$output",
+          "source": "op_mul",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_pow__op_mean",
+          "source": "op_pow",
+          "target": "op_mean"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rsqrt__op_mul",
+          "source": "op_rsqrt",
+          "target": "op_mul"
+        }
+      ],
+      "id": "model.layers.3.self_attn.q_norm::detail",
+      "nodes": [
+        {
+          "id": "op_pow",
+          "kind": "elementwise",
+          "label": "Power",
+          "module_refs": [
+            "model.layers.3.self_attn.q_norm"
+          ],
+          "op_summary": {
+            "pow": 1
+          },
+          "order": 0,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 16 × 256"
+          ]
+        },
+        {
+          "id": "op_mean",
+          "kind": "reduction",
+          "label": "Mean",
+          "module_refs": [
+            "model.layers.3.self_attn.q_norm"
+          ],
+          "op_summary": {
+            "mean": 1
+          },
+          "order": 1,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 16 × 1"
+          ]
+        },
+        {
+          "id": "op_add",
+          "kind": "elementwise",
+          "label": "Add",
+          "module_refs": [
+            "model.layers.3.self_attn.q_norm"
+          ],
+          "op_summary": {
+            "add": 2
+          },
+          "order": 2,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+            "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 16 × 1",
+            "256"
+          ]
+        },
+        {
+          "id": "op_rsqrt",
+          "kind": "normalization",
+          "label": "Reciprocal Square Root",
+          "module_refs": [
+            "model.layers.3.self_attn.q_norm"
+          ],
+          "op_summary": {
+            "rsqrt": 1
+          },
+          "order": 3,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 16 × 1"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.3.self_attn.q_norm"
+          ],
+          "op_summary": {
+            "mul": 2
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+            "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 16 × 256"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 12,
+      "source_module": "model.layers.3.self_attn.q_norm",
+      "unresolved_region_nodes": 5
+    },
+    "model.layers.3.self_attn::detail": {
+      "edges": [
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__k_proj",
+          "source": "$input",
+          "target": "k_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_rotary_position_embedding",
+          "source": "$input",
+          "target": "op_rotary_position_embedding"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__op_scaled_dot_product_attention",
+          "source": "$input",
+          "target": "op_scaled_dot_product_attention"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__q_proj",
+          "source": "$input",
+          "target": "q_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "$input__v_proj",
+          "source": "$input",
+          "target": "v_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "k_norm__op_rotary_position_embedding",
+          "source": "k_norm",
+          "target": "op_rotary_position_embedding"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "k_proj__k_norm",
+          "source": "k_proj",
+          "target": "k_norm"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "o_proj__$output",
+          "source": "o_proj",
+          "target": "$output"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_mul__o_proj",
+          "source": "op_mul",
+          "target": "o_proj"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_rotary_position_embedding__op_scaled_dot_product_attention",
+          "source": "op_rotary_position_embedding",
+          "target": "op_scaled_dot_product_attention"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_scaled_dot_product_attention__op_mul",
+          "source": "op_scaled_dot_product_attention",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "op_sigmoid__op_mul",
+          "source": "op_sigmoid",
+          "target": "op_mul"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "q_norm__op_rotary_position_embedding",
+          "source": "q_norm",
+          "target": "op_rotary_position_embedding"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "q_proj__op_sigmoid",
+          "source": "q_proj",
+          "target": "op_sigmoid"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "q_proj__q_norm",
+          "source": "q_proj",
+          "target": "q_norm"
+        },
+        {
+          "evidence_edge_count": 1,
+          "id": "v_proj__op_scaled_dot_product_attention",
+          "source": "v_proj",
+          "target": "op_scaled_dot_product_attention"
+        }
+      ],
+      "id": "model.layers.3.self_attn::detail",
+      "nodes": [
+        {
+          "id": "k_proj",
+          "kind": "projection",
+          "label": "K Projection",
+          "module_refs": [
+            "model.layers.3.self_attn.k_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 0,
+          "parameter_count": 1048576,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 1048576,
+              "requires_grad": true,
+              "shape": [
+                512,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 512"
+          ]
+        },
+        {
+          "id": "q_proj",
+          "kind": "projection",
+          "label": "Q Projection",
+          "module_refs": [
+            "model.layers.3.self_attn.q_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 1,
+          "parameter_count": 16777216,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 16777216,
+              "requires_grad": true,
+              "shape": [
+                8192,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 8192"
+          ]
+        },
+        {
+          "id": "v_proj",
+          "kind": "projection",
+          "label": "V Projection",
+          "module_refs": [
+            "model.layers.3.self_attn.v_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 2,
+          "parameter_count": 1048576,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 1048576,
+              "requires_grad": true,
+              "shape": [
+                512,
+                2048
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 512"
+          ]
+        },
+        {
+          "attributes": {
+            "formula": "Y = X · rsqrt(mean(X²) + ε) · γ",
+            "subtract_mean": false
+          },
+          "detail_graph_ref": "model.layers.3.self_attn.k_norm::detail",
+          "id": "k_norm",
+          "kind": "normalization",
+          "label": "K RMSNorm",
+          "module_refs": [
+            "model.layers.3.self_attn.k_norm"
+          ],
+          "module_type": "Qwen3NextRMSNorm",
+          "op_summary": {
+            "_assert_tensor_metadata": 2,
+            "add": 2,
+            "mean": 1,
+            "mul": 2,
+            "pow": 1,
+            "rsqrt": 1,
+            "to": 2,
+            "type_as": 1
+          },
+          "order": 3,
+          "parameter_count": 256,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 256,
+              "requires_grad": true,
+              "shape": [
+                256
+              ]
+            }
+          ],
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+            "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())",
+            "modeling_qwen3_next.py:147 in forward · return output.type_as(x)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2 × 1",
+            "1 × 3 × 2 × 256",
+            "256"
+          ]
+        },
+        {
+          "id": "op_sigmoid",
+          "kind": "activation",
+          "label": "Sigmoid",
+          "module_refs": [
+            "model.layers.3.self_attn"
+          ],
+          "op_summary": {
+            "sigmoid": 1
+          },
+          "order": 4,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:307 in forward · attn_output = attn_output * torch.sigmoid(gate)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 4096"
+          ]
+        },
+        {
+          "attributes": {
+            "formula": "Y = X · rsqrt(mean(X²) + ε) · γ",
+            "subtract_mean": false
+          },
+          "detail_graph_ref": "model.layers.3.self_attn.q_norm::detail",
+          "id": "q_norm",
+          "kind": "normalization",
+          "label": "Q RMSNorm",
+          "module_refs": [
+            "model.layers.3.self_attn.q_norm"
+          ],
+          "module_type": "Qwen3NextRMSNorm",
+          "op_summary": {
+            "_assert_tensor_metadata": 2,
+            "add": 2,
+            "mean": 1,
+            "mul": 2,
+            "pow": 1,
+            "rsqrt": 1,
+            "to": 2,
+            "type_as": 1
+          },
+          "order": 5,
+          "parameter_count": 256,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 256,
+              "requires_grad": true,
+              "shape": [
+                256
+              ]
+            }
+          ],
+          "source_evidence": [
+            "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+            "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())",
+            "modeling_qwen3_next.py:147 in forward · return output.type_as(x)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 16 × 1",
+            "1 × 3 × 16 × 256",
+            "256"
+          ]
+        },
+        {
+          "id": "op_rotary_position_embedding",
+          "kind": "rope",
+          "label": "Rotary Position Embedding",
+          "module_refs": [
+            "model.layers.3.self_attn"
+          ],
+          "op_summary": {
+            "add": 2,
+            "cat": 4,
+            "mul": 4,
+            "neg": 2,
+            "slice": 8,
+            "unsqueeze": 2
+          },
+          "order": 6,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:286 in forward · query_states, key_states = apply_rotary_pos_emb(query_states, key_states, cos, sin)"
+          ],
+          "tensor_shapes": [
+            "1 × 1 × 3 × 64",
+            "1 × 16 × 3 × 192",
+            "1 × 16 × 3 × 256",
+            "1 × 16 × 3 × 32",
+            "1 × 16 × 3 × 64",
+            "1 × 2 × 3 × 192",
+            "1 × 2 × 3 × 256",
+            "1 × 2 × 3 × 32",
+            "1 × 2 × 3 × 64"
+          ]
+        },
+        {
+          "id": "op_scaled_dot_product_attention",
+          "kind": "attention_core",
+          "label": "Scaled Dot-Product Attention",
+          "module_refs": [
+            "model.layers.3.self_attn"
+          ],
+          "op_summary": {
+            "scaled_dot_product_attention": 1
+          },
+          "order": 7,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:295 in forward · attn_output, attn_weights = attention_interface("
+          ],
+          "tensor_shapes": [
+            "1 × 16 × 3 × 256"
+          ]
+        },
+        {
+          "id": "op_mul",
+          "kind": "elementwise",
+          "label": "Multiply",
+          "module_refs": [
+            "model.layers.3.self_attn"
+          ],
+          "op_summary": {
+            "mul": 1
+          },
+          "order": 8,
+          "parameter_count": 0,
+          "source_evidence": [
+            "modeling_qwen3_next.py:307 in forward · attn_output = attn_output * torch.sigmoid(gate)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 4096"
+          ]
+        },
+        {
+          "id": "o_proj",
+          "kind": "projection",
+          "label": "Output Projection",
+          "module_refs": [
+            "model.layers.3.self_attn.o_proj"
+          ],
+          "module_type": "Linear",
+          "op_summary": {
+            "linear": 1
+          },
+          "order": 9,
+          "parameter_count": 8388608,
+          "parameters": [
+            {
+              "dtype": "bfloat16",
+              "name": "weight",
+              "numel": 8388608,
+              "requires_grad": true,
+              "shape": [
+                2048,
+                4096
+              ]
+            }
+          ],
+          "source_evidence": [
+            "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+          ],
+          "tensor_shapes": [
+            "1 × 3 × 2048"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "direction": "input",
+          "id": "$input"
+        },
+        {
+          "direction": "output",
+          "id": "$output"
+        }
+      ],
+      "raw_region_node_count": 73,
+      "source_module": "model.layers.3.self_attn",
+      "unresolved_region_nodes": 20
+    }
+  },
+  "generated": {
+    "analyzer_version": "14",
+    "config_sha256": "2d483c7cabad7c8704478ed4038fa7e7b2eff840bc00a118eccbe38e2b488303",
+    "environment": {
+      "torch": "2.12.0+cpu",
+      "transformers": "5.16.1"
+    }
+  },
+  "graphs": {
+    "inference": {
+      "deterministic_hash": "a8858548c4d730776463a0476c7d0a274fc36f26f0b7a8deecc728e4dccddeb5",
+      "evidence_summary": {
+        "nodes_with_module_attribution": 41429,
+        "nodes_with_tensor_metadata": 42191,
+        "raw_edge_count": 51144,
+        "raw_node_count": 42193
+      },
+      "main": {
+        "capture_profile": {
+          "dynamic": false,
+          "exporter": "transformers.exporters.DynamoExporter",
+          "model_flags": {
+            "training": false,
+            "use_cache": false
+          },
+          "sample_inputs": {
+            "attention_mask": {
+              "dtype": "int64",
+              "shape": [
+                1,
+                3
+              ]
+            },
+            "input_ids": {
+              "dtype": "int64",
+              "shape": [
+                1,
+                3
+              ]
+            }
+          },
+          "strict": false
+        },
+        "direction": "top_to_bottom",
+        "edges": [
+          {
+            "evidence_edge_count": 3,
+            "id": "decoder_layers__final_norm",
+            "source": "decoder_layers",
+            "target": "final_norm"
+          },
+          {
+            "evidence_edge_count": 4,
+            "id": "embedding__decoder_layers",
+            "source": "embedding",
+            "target": "decoder_layers"
+          },
+          {
+            "evidence_edge_count": 1,
+            "id": "final_norm__lm_head",
+            "source": "final_norm",
+            "target": "lm_head"
+          },
+          {
+            "evidence_edge_count": 48,
+            "id": "input__decoder_layers",
+            "source": "input",
+            "target": "decoder_layers"
+          },
+          {
+            "evidence_edge_count": 1,
+            "id": "input__embedding",
+            "source": "input",
+            "target": "embedding"
+          },
+          {
+            "evidence_edge_count": 1,
+            "id": "lm_head__output",
+            "source": "lm_head",
+            "target": "output"
+          }
+        ],
+        "id": "inference",
+        "nodes": [
+          {
+            "id": "input",
+            "kind": "input",
+            "label": "Tokenized Input",
+            "op_summary": {
+              "attention_mask": 1,
+              "input_ids": 1
+            },
+            "parameter_count": 0,
+            "tensor_shapes": [
+              "1 × 3"
+            ]
+          },
+          {
+            "id": "embedding",
+            "kind": "embedding",
+            "label": "Token Embedding",
+            "module_refs": [
+              "model.embed_tokens"
+            ],
+            "module_type": "Embedding",
+            "op_summary": {
+              "embedding": 1
+            },
+            "parameter_count": 311164928,
+            "parameters": [
+              {
+                "dtype": "bfloat16",
+                "name": "weight",
+                "numel": 311164928,
+                "requires_grad": true,
+                "shape": [
+                  151936,
+                  2048
+                ]
+              }
+            ],
+            "source_evidence": [
+              "sparse.py:189 in forward · return F.embedding("
+            ],
+            "tensor_shapes": [
+              "1 × 3 × 2048"
+            ]
+          },
+          {
+            "id": "decoder_layers",
+            "kind": "repeat",
+            "label": "Repeated Decoder Block",
+            "module_refs": [
+              "model.layers"
+            ],
+            "module_type": "ModuleList",
+            "op_summary": {
+              "<built-in function getitem>": 636,
+              "_assert_tensor_metadata": 1056,
+              "add": 2928,
+              "clone": 4536,
+              "copy_": 2304,
+              "mul": 3408,
+              "reshape": 996,
+              "select": 4968,
+              "slice": 9240,
+              "sum": 2436,
+              "to": 1056,
+              "unsqueeze": 2844
+            },
+            "parameter_count": 0,
+            "source_evidence": [
+              "activations.py:103 in forward · return nn.functional.silu(input)",
+              "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)",
+              "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+              "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())"
+            ],
+            "tensor_shapes": [
+              "1 × 1 × 3 × 64",
+              "1 × 16 × 3 × 192",
+              "1 × 16 × 3 × 256",
+              "1 × 16 × 3 × 32",
+              "1 × 16 × 3 × 64",
+              "1 × 2 × 1 × 3 × 256",
+              "1 × 2 × 3 × 192",
+              "1 × 2 × 3 × 256",
+              "1 × 2 × 3 × 32",
+              "1 × 2 × 3 × 64",
+              "1 × 2 × 8 × 3 × 256",
+              "1 × 3 × 1"
+            ]
+          },
+          {
+            "id": "final_norm",
+            "kind": "normalization",
+            "label": "RMSNorm",
+            "module_refs": [
+              "model.norm"
+            ],
+            "module_type": "Qwen3NextRMSNorm",
+            "op_summary": {
+              "_assert_tensor_metadata": 2,
+              "add": 2,
+              "mean": 1,
+              "mul": 2,
+              "pow": 1,
+              "rsqrt": 1,
+              "to": 2,
+              "type_as": 1
+            },
+            "parameter_count": 2048,
+            "parameters": [
+              {
+                "dtype": "bfloat16",
+                "name": "weight",
+                "numel": 2048,
+                "requires_grad": true,
+                "shape": [
+                  2048
+                ]
+              }
+            ],
+            "source_evidence": [
+              "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+              "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())",
+              "modeling_qwen3_next.py:147 in forward · return output.type_as(x)"
+            ],
+            "tensor_shapes": [
+              "1 × 3 × 1",
+              "1 × 3 × 2048",
+              "2048"
+            ]
+          },
+          {
+            "id": "lm_head",
+            "kind": "prediction",
+            "label": "LM Head",
+            "module_refs": [
+              "lm_head"
+            ],
+            "module_type": "Linear",
+            "op_summary": {
+              "linear": 1
+            },
+            "parameter_count": 311164928,
+            "parameters": [
+              {
+                "dtype": "bfloat16",
+                "name": "weight",
+                "numel": 311164928,
+                "requires_grad": true,
+                "shape": [
+                  151936,
+                  2048
+                ]
+              }
+            ],
+            "source_evidence": [
+              "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)"
+            ],
+            "tensor_shapes": [
+              "1 × 3 × 151936"
+            ]
+          },
+          {
+            "id": "output",
+            "kind": "output",
+            "label": "Model Output",
+            "op_summary": {
+              "output": 1
+            },
+            "parameter_count": 0
+          }
+        ],
+        "repeat_groups": [
+          {
+            "container_module": "model.layers",
+            "count": 48,
+            "id": "decoder_layers",
+            "variants": [
+              {
+                "graph": {
+                  "edges": [
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__input_layernorm",
+                      "source": "$input",
+                      "target": "input_layernorm"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__linear_attn",
+                      "source": "$input",
+                      "target": "linear_attn"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__residual_1",
+                      "source": "$input",
+                      "target": "residual_1"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "input_layernorm__linear_attn",
+                      "source": "input_layernorm",
+                      "target": "linear_attn"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "linear_attn__residual_1",
+                      "source": "linear_attn",
+                      "target": "residual_1"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "mlp__residual_2",
+                      "source": "mlp",
+                      "target": "residual_2"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "post_attention_layernorm__mlp",
+                      "source": "post_attention_layernorm",
+                      "target": "mlp"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "residual_1__post_attention_layernorm",
+                      "source": "residual_1",
+                      "target": "post_attention_layernorm"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "residual_1__residual_2",
+                      "source": "residual_1",
+                      "target": "residual_2"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "residual_2__$output",
+                      "source": "residual_2",
+                      "target": "$output"
+                    }
+                  ],
+                  "id": "model.layers.0",
+                  "nodes": [
+                    {
+                      "attributes": {
+                        "formula": "Y = X · rsqrt(mean(X²) + ε) · γ",
+                        "subtract_mean": false
+                      },
+                      "detail_graph_ref": "model.layers.0.input_layernorm::detail",
+                      "id": "input_layernorm",
+                      "kind": "normalization",
+                      "label": "RMSNorm",
+                      "module_refs": [
+                        "model.layers.0.input_layernorm"
+                      ],
+                      "module_type": "Qwen3NextRMSNorm",
+                      "op_summary": {
+                        "_assert_tensor_metadata": 2,
+                        "add": 2,
+                        "mean": 1,
+                        "mul": 2,
+                        "pow": 1,
+                        "rsqrt": 1,
+                        "to": 2,
+                        "type_as": 1
+                      },
+                      "order": 0,
+                      "parameter_count": 2048,
+                      "parameters": [
+                        {
+                          "dtype": "bfloat16",
+                          "name": "weight",
+                          "numel": 2048,
+                          "requires_grad": true,
+                          "shape": [
+                            2048
+                          ]
+                        }
+                      ],
+                      "source_evidence": [
+                        "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+                        "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())",
+                        "modeling_qwen3_next.py:147 in forward · return output.type_as(x)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 1",
+                        "1 × 3 × 2048",
+                        "2048"
+                      ]
+                    },
+                    {
+                      "detail_graph_ref": "model.layers.0.linear_attn::detail",
+                      "id": "linear_attn",
+                      "kind": "sequence_mixer",
+                      "label": "Gated DeltaNet",
+                      "module_refs": [
+                        "model.layers.0.linear_attn"
+                      ],
+                      "module_type": "Qwen3NextGatedDeltaNet",
+                      "op_summary": {
+                        "_assert_tensor_metadata": 16,
+                        "add": 70,
+                        "clone": 126,
+                        "copy_": 64,
+                        "mul": 81,
+                        "reshape": 21,
+                        "select": 138,
+                        "slice": 254,
+                        "sum": 65,
+                        "to": 16,
+                        "transpose": 11,
+                        "unsqueeze": 75
+                      },
+                      "order": 1,
+                      "parameter_count": 33718464,
+                      "parameters": [
+                        {
+                          "dtype": "bfloat16",
+                          "name": "dt_bias",
+                          "numel": 32,
+                          "requires_grad": true,
+                          "shape": [
+                            32
+                          ]
+                        },
+                        {
+                          "dtype": "bfloat16",
+                          "name": "A_log",
+                          "numel": 32,
+                          "requires_grad": true,
+                          "shape": [
+                            32
+                          ]
+                        }
+                      ],
+                      "source_evidence": [
+                        "activations.py:103 in forward · return nn.functional.silu(input)",
+                        "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)",
+                        "modeling_qwen3_next.py:595 in forward · hidden_states = apply_mask_to_padding_states(hidden_states, attention_mask)",
+                        "modeling_qwen3_next.py:603 in forward · query, key, value, z, b, a = self.fix_query_key_value_ordering(projected_states_qkvz, projected_states_ba)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 1",
+                        "1 × 3 × 12288",
+                        "1 × 3 × 16 × 128",
+                        "1 × 3 × 16 × 2",
+                        "1 × 3 × 16 × 256",
+                        "1 × 3 × 16 × 4",
+                        "1 × 3 × 16 × 768",
+                        "1 × 3 × 2048",
+                        "1 × 3 × 32",
+                        "1 × 3 × 32 × 1",
+                        "1 × 3 × 32 × 128",
+                        "1 × 3 × 4096"
+                      ]
+                    },
+                    {
+                      "id": "residual_1",
+                      "kind": "residual",
+                      "label": "Residual Add",
+                      "op_summary": {
+                        "add": 1
+                      },
+                      "order": 2,
+                      "parameter_count": 0,
+                      "source_evidence": [
+                        "modeling_qwen3_next.py:855 in forward · hidden_states = residual + hidden_states"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 2048"
+                      ]
+                    },
+                    {
+                      "attributes": {
+                        "formula": "Y = X · rsqrt(mean(X²) + ε) · γ",
+                        "subtract_mean": false
+                      },
+                      "detail_graph_ref": "model.layers.0.post_attention_layernorm::detail",
+                      "id": "post_attention_layernorm",
+                      "kind": "normalization",
+                      "label": "RMSNorm",
+                      "module_refs": [
+                        "model.layers.0.post_attention_layernorm"
+                      ],
+                      "module_type": "Qwen3NextRMSNorm",
+                      "op_summary": {
+                        "_assert_tensor_metadata": 2,
+                        "add": 2,
+                        "mean": 1,
+                        "mul": 2,
+                        "pow": 1,
+                        "rsqrt": 1,
+                        "to": 2,
+                        "type_as": 1
+                      },
+                      "order": 3,
+                      "parameter_count": 2048,
+                      "parameters": [
+                        {
+                          "dtype": "bfloat16",
+                          "name": "weight",
+                          "numel": 2048,
+                          "requires_grad": true,
+                          "shape": [
+                            2048
+                          ]
+                        }
+                      ],
+                      "source_evidence": [
+                        "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+                        "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())",
+                        "modeling_qwen3_next.py:147 in forward · return output.type_as(x)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 1",
+                        "1 × 3 × 2048",
+                        "2048"
+                      ]
+                    },
+                    {
+                      "detail_graph_ref": "model.layers.0.mlp::detail",
+                      "id": "mlp",
+                      "kind": "moe",
+                      "label": "Sparse MoE",
+                      "module_refs": [
+                        "model.layers.0.mlp"
+                      ],
+                      "module_type": "Qwen3NextSparseMoeBlock",
+                      "op_summary": {
+                        "<built-in function getitem>": 6,
+                        "_assert_tensor_metadata": 5,
+                        "index": 3,
+                        "linear": 5,
+                        "masked_fill_": 2,
+                        "mul": 4,
+                        "reshape": 4,
+                        "silu": 2,
+                        "sum": 2,
+                        "to": 5,
+                        "unsqueeze": 2,
+                        "view": 2
+                      },
+                      "order": 4,
+                      "parameter_count": 1614809088,
+                      "source_evidence": [
+                        "activations.py:103 in forward · return nn.functional.silu(input)",
+                        "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)",
+                        "modeling_qwen3_next.py:714 in forward · down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))",
+                        "modeling_qwen3_next.py:768 in forward · hidden_states = hidden_states.reshape(-1, self.hidden_dim)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 2048",
+                        "3 × 1",
+                        "3 × 10",
+                        "3 × 10 × 2048",
+                        "3 × 2048",
+                        "3 × 512",
+                        "30",
+                        "30 × 1",
+                        "30 × 1024",
+                        "30 × 2048",
+                        "30 × 512",
+                        "512"
+                      ]
+                    },
+                    {
+                      "id": "residual_2",
+                      "kind": "residual",
+                      "label": "Residual Add",
+                      "op_summary": {
+                        "add": 1
+                      },
+                      "order": 5,
+                      "parameter_count": 0,
+                      "source_evidence": [
+                        "modeling_qwen3_next.py:864 in forward · hidden_states = residual + hidden_states"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 2048"
+                      ]
+                    }
+                  ],
+                  "ports": [
+                    {
+                      "direction": "input",
+                      "id": "$input"
+                    },
+                    {
+                      "direction": "output",
+                      "id": "$output"
+                    }
+                  ],
+                  "raw_region_node_count": 1096,
+                  "source_module": "model.layers.0",
+                  "unresolved_region_nodes": 0
+                },
+                "id": "variant_0",
+                "indices": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10,
+                  12,
+                  13,
+                  14,
+                  16,
+                  17,
+                  18,
+                  20,
+                  21,
+                  22,
+                  24,
+                  25,
+                  26,
+                  28,
+                  29,
+                  30,
+                  32,
+                  33,
+                  34,
+                  36,
+                  37,
+                  38,
+                  40,
+                  41,
+                  42,
+                  44,
+                  45,
+                  46
+                ],
+                "label": "Gated DeltaNet + Sparse MoE",
+                "module_type": "Qwen3NextDecoderLayer",
+                "representative_module": "model.layers.0"
+              },
+              {
+                "graph": {
+                  "edges": [
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__input_layernorm",
+                      "source": "$input",
+                      "target": "input_layernorm"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__residual_1",
+                      "source": "$input",
+                      "target": "residual_1"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "$input__self_attn",
+                      "source": "$input",
+                      "target": "self_attn"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "input_layernorm__self_attn",
+                      "source": "input_layernorm",
+                      "target": "self_attn"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "mlp__residual_2",
+                      "source": "mlp",
+                      "target": "residual_2"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "post_attention_layernorm__mlp",
+                      "source": "post_attention_layernorm",
+                      "target": "mlp"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "residual_1__post_attention_layernorm",
+                      "source": "residual_1",
+                      "target": "post_attention_layernorm"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "residual_1__residual_2",
+                      "source": "residual_1",
+                      "target": "residual_2"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "residual_2__$output",
+                      "source": "residual_2",
+                      "target": "$output"
+                    },
+                    {
+                      "evidence_edge_count": 1,
+                      "id": "self_attn__residual_1",
+                      "source": "self_attn",
+                      "target": "residual_1"
+                    }
+                  ],
+                  "id": "model.layers.3",
+                  "nodes": [
+                    {
+                      "attributes": {
+                        "formula": "Y = X · rsqrt(mean(X²) + ε) · γ",
+                        "subtract_mean": false
+                      },
+                      "detail_graph_ref": "model.layers.3.input_layernorm::detail",
+                      "id": "input_layernorm",
+                      "kind": "normalization",
+                      "label": "RMSNorm",
+                      "module_refs": [
+                        "model.layers.3.input_layernorm"
+                      ],
+                      "module_type": "Qwen3NextRMSNorm",
+                      "op_summary": {
+                        "_assert_tensor_metadata": 2,
+                        "add": 2,
+                        "mean": 1,
+                        "mul": 2,
+                        "pow": 1,
+                        "rsqrt": 1,
+                        "to": 2,
+                        "type_as": 1
+                      },
+                      "order": 0,
+                      "parameter_count": 2048,
+                      "parameters": [
+                        {
+                          "dtype": "bfloat16",
+                          "name": "weight",
+                          "numel": 2048,
+                          "requires_grad": true,
+                          "shape": [
+                            2048
+                          ]
+                        }
+                      ],
+                      "source_evidence": [
+                        "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+                        "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())",
+                        "modeling_qwen3_next.py:147 in forward · return output.type_as(x)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 1",
+                        "1 × 3 × 2048",
+                        "2048"
+                      ]
+                    },
+                    {
+                      "detail_graph_ref": "model.layers.3.self_attn::detail",
+                      "id": "self_attn",
+                      "kind": "attention",
+                      "label": "Attention",
+                      "module_refs": [
+                        "model.layers.3.self_attn"
+                      ],
+                      "module_type": "Qwen3NextAttention",
+                      "op_summary": {
+                        "<built-in function getitem>": 2,
+                        "_assert_tensor_metadata": 4,
+                        "add": 6,
+                        "cat": 4,
+                        "linear": 4,
+                        "mul": 9,
+                        "reshape": 4,
+                        "slice": 8,
+                        "to": 4,
+                        "transpose": 4,
+                        "unsqueeze": 4,
+                        "view": 4
+                      },
+                      "order": 1,
+                      "parameter_count": 27263488,
+                      "source_evidence": [
+                        "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)",
+                        "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+                        "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())",
+                        "modeling_qwen3_next.py:147 in forward · return output.type_as(x)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 1 × 3 × 64",
+                        "1 × 16 × 3 × 192",
+                        "1 × 16 × 3 × 256",
+                        "1 × 16 × 3 × 32",
+                        "1 × 16 × 3 × 64",
+                        "1 × 2 × 1 × 3 × 256",
+                        "1 × 2 × 3 × 192",
+                        "1 × 2 × 3 × 256",
+                        "1 × 2 × 3 × 32",
+                        "1 × 2 × 3 × 64",
+                        "1 × 2 × 8 × 3 × 256",
+                        "1 × 3 × 16 × 1"
+                      ]
+                    },
+                    {
+                      "id": "residual_1",
+                      "kind": "residual",
+                      "label": "Residual Add",
+                      "op_summary": {
+                        "add": 1
+                      },
+                      "order": 2,
+                      "parameter_count": 0,
+                      "source_evidence": [
+                        "modeling_qwen3_next.py:855 in forward · hidden_states = residual + hidden_states"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 2048"
+                      ]
+                    },
+                    {
+                      "attributes": {
+                        "formula": "Y = X · rsqrt(mean(X²) + ε) · γ",
+                        "subtract_mean": false
+                      },
+                      "detail_graph_ref": "model.layers.3.post_attention_layernorm::detail",
+                      "id": "post_attention_layernorm",
+                      "kind": "normalization",
+                      "label": "RMSNorm",
+                      "module_refs": [
+                        "model.layers.3.post_attention_layernorm"
+                      ],
+                      "module_type": "Qwen3NextRMSNorm",
+                      "op_summary": {
+                        "_assert_tensor_metadata": 2,
+                        "add": 2,
+                        "mean": 1,
+                        "mul": 2,
+                        "pow": 1,
+                        "rsqrt": 1,
+                        "to": 2,
+                        "type_as": 1
+                      },
+                      "order": 3,
+                      "parameter_count": 2048,
+                      "parameters": [
+                        {
+                          "dtype": "bfloat16",
+                          "name": "weight",
+                          "numel": 2048,
+                          "requires_grad": true,
+                          "shape": [
+                            2048
+                          ]
+                        }
+                      ],
+                      "source_evidence": [
+                        "modeling_qwen3_next.py:143 in forward · output = self._norm(x.float())",
+                        "modeling_qwen3_next.py:146 in forward · output = output * (1.0 + self.weight.float())",
+                        "modeling_qwen3_next.py:147 in forward · return output.type_as(x)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 1",
+                        "1 × 3 × 2048",
+                        "2048"
+                      ]
+                    },
+                    {
+                      "detail_graph_ref": "model.layers.3.mlp::detail",
+                      "id": "mlp",
+                      "kind": "moe",
+                      "label": "Sparse MoE",
+                      "module_refs": [
+                        "model.layers.3.mlp"
+                      ],
+                      "module_type": "Qwen3NextSparseMoeBlock",
+                      "op_summary": {
+                        "<built-in function getitem>": 6,
+                        "_assert_tensor_metadata": 5,
+                        "index": 3,
+                        "linear": 5,
+                        "masked_fill_": 2,
+                        "mul": 4,
+                        "reshape": 4,
+                        "silu": 2,
+                        "sum": 2,
+                        "to": 5,
+                        "unsqueeze": 2,
+                        "view": 2
+                      },
+                      "order": 4,
+                      "parameter_count": 1614809088,
+                      "source_evidence": [
+                        "activations.py:103 in forward · return nn.functional.silu(input)",
+                        "linear.py:134 in forward · return F.linear(input, self.weight, self.bias)",
+                        "modeling_qwen3_next.py:714 in forward · down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))",
+                        "modeling_qwen3_next.py:768 in forward · hidden_states = hidden_states.reshape(-1, self.hidden_dim)"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 2048",
+                        "3 × 1",
+                        "3 × 10",
+                        "3 × 10 × 2048",
+                        "3 × 2048",
+                        "3 × 512",
+                        "30",
+                        "30 × 1",
+                        "30 × 1024",
+                        "30 × 2048",
+                        "30 × 512",
+                        "512"
+                      ]
+                    },
+                    {
+                      "id": "residual_2",
+                      "kind": "residual",
+                      "label": "Residual Add",
+                      "op_summary": {
+                        "add": 1
+                      },
+                      "order": 5,
+                      "parameter_count": 0,
+                      "source_evidence": [
+                        "modeling_qwen3_next.py:864 in forward · hidden_states = residual + hidden_states"
+                      ],
+                      "tensor_shapes": [
+                        "1 × 3 × 2048"
+                      ]
+                    }
+                  ],
+                  "ports": [
+                    {
+                      "direction": "input",
+                      "id": "$input"
+                    },
+                    {
+                      "direction": "output",
+                      "id": "$output"
+                    }
+                  ],
+                  "raw_region_node_count": 160,
+                  "source_module": "model.layers.3",
+                  "unresolved_region_nodes": 0
+                },
+                "id": "variant_1",
+                "indices": [
+                  3,
+                  7,
+                  11,
+                  15,
+                  19,
+                  23,
+                  27,
+                  31,
+                  35,
+                  39,
+                  43,
+                  47
+                ],
+                "label": "Attention + Sparse MoE",
+                "module_type": "Qwen3NextDecoderLayer",
+                "representative_module": "model.layers.3"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "checks": {
+          "all_main_edges_have_evidence": true,
+          "deterministic_reduction": true,
+          "exact_layer_plan": true,
+          "main_nodes_present": true,
+          "main_source_to_sink_reachable": true,
+          "variant_residuals_present": true,
+          "variant_source_to_sink_reachable": true
+        },
+        "passed": true
+      }
+    }
+  },
+  "model": {
+    "config_class": "Qwen3NextConfig",
+    "input_modalities": [
+      "text"
+    ],
+    "model_class": "Qwen3NextForCausalLM",
+    "model_type": "qwen3_next",
+    "module_count": 931,
+    "parameter_count": 79674391296
+  }
+}
